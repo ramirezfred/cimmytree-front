@@ -1,0 +1,462 @@
+<div class="main-content" id="id_scroll">
+<div class="container-fluid">
+
+    <div [hidden]="flag_vista != 1" class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="content">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="goBack()" style="display: inline-block;">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            <h4 class="title" style="display: inline-block; margin-left: 5px;">Lista de Reportes</h4>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row align-items-center">
+                        <div class="col-md-6 ml-auto">
+                          <div class="container">
+                            <div class="row">
+                              <div class="col-md-4">
+                                <label for="monthSelector">Mes:</label>
+                                <select class="form-control" id="monthSelector" [(ngModel)]="selectedMonth">
+                                  <option *ngFor="let month of months" [value]="month.value">{{ month.name }}</option>
+                                </select>
+                              </div>
+                              <div class="col-md-4">
+                                <label for="yearSelector">Año:</label>
+                                <select class="form-control" id="yearSelector" [(ngModel)]="selectedYear">
+                                  <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+                                </select>
+                              </div>
+                              <div class="col-md-4">
+                                <button style="margin-top: 28px;" class="btn btn-primary" (click)="getLista()">Buscar</button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>  
+                    <br>
+                    
+                    <div *ngIf="flag_table" class="content table-full-width fresh-datatables mi-tabla-movil">
+                        <table id="datatable-danios" class="table" cellspacing="0" width="100%" style="width:100%">
+                            <thead>
+                                <tr>
+                                  <th>{{ dataTable.headerRow[0] }}</th>
+                                  <th>{{ dataTable.headerRow[1] }}</th>
+                                  <th>{{ dataTable.headerRow[2] }}</th>
+                                  <th>{{ dataTable.headerRow[3] }}</th>
+                                  <th>{{ dataTable.headerRow[4] }}</th>
+                                  <th>{{ dataTable.headerRow[5] }}</th>
+                                  <th>{{ dataTable.headerRow[6] }}</th>
+                                  <th class="disabled-sorting text-right">{{ dataTable.headerRow[7] }}</th>
+                                </tr>
+                            </thead>
+                            <!-- <tfoot>
+                                <tr>
+                                  <th>{{ dataTable.footerRow[0] }}</th>
+                                  <th>{{ dataTable.footerRow[1] }}</th>
+                                  <th>{{ dataTable.footerRow[2] }}</th>
+                                  <th class="text-right">{{ dataTable.footerRow[3] }}</th>
+                                </tr>
+                            </tfoot> -->
+                            <tbody>
+                                <tr *ngFor="let row of dataTable.dataRows; let i = index">
+                                    <td data-titulo="#  ">{{row.id}}</td>
+                                    <td data-titulo="Nivel">
+                                        <div *ngIf="row.nivel == 1">
+                                            Bajo <i class="fa fa-heartbeat" style="color: #f9d600"></i>
+                                        </div>
+                                        <div *ngIf="row.nivel == 2">
+                                            Medio <i class="fa fa-heartbeat" style="color: #fb0c06"></i>
+                                        </div>
+                                        <div *ngIf="row.nivel == 3">
+                                            Alto <i class="fa fa-heartbeat" style="color: #000000"></i>
+                                        </div>
+                                    </td>
+                                    <td data-titulo="Fecha">{{row.fecha}}</td>
+                                    <td data-titulo="Individuo">{{row.individuo.id}}</td>
+                                    <td data-titulo="Especie">{{row.individuo.especie.nombre_cientifico}}</td>
+                                    <td data-titulo="Tipo">{{row.item_danio.tipo_danio.tipo}}</td>
+                                    <td data-titulo="Emisor">{{row.emisor.nombre}}</td>
+                                    <td class="text-right">
+                                        <!-- <a rel="tooltip" title="Ver" class="btn btn-simple btn-info btn-icon like" (click)="aEditar(row, i)"><i class="fa fa-eye"></i></a> -->
+
+                                        <button type="button" class="btn btn-success btn-sm btn-fill btn-wd" (click)="aEditar(row, i)">
+                                            <span class="btn-label">
+                                                <i class="fa fa-eye"></i>
+                                            </span>
+                                            Ver reporte
+                                        </button>
+
+                                        <!-- <a rel="tooltip" title="Editar" class="btn btn-simple btn-warning btn-icon edit" (click)="aEditar(row, i)"><i class="fa fa-edit"></i></a> -->
+                                        <!-- <a rel="tooltip" title="Eliminar" class="btn btn-simple btn-danger btn-icon remove" (click)="aEliminar(row, i)"><i class="fa fa-times"></i></a> -->
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- end content-->
+            </div>
+            <!--  end card  -->
+        </div>
+        <!-- end col-md-12 -->
+    </div>
+    <!-- end row -->
+
+    <div [hidden]="flag_vista != 2" class="row">
+        <div class="col-md-8 col-md-offset-2">
+
+            <div class="card">
+                <div class="header">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="atras()" style="display: inline-block;">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                            <h4 class="title" style="display: inline-block; margin-left: 5px;">Reporte</h4>
+                        </div>
+                        <!-- <div class="col-md-6 text-right">
+
+                            <button type="button" class="btn btn-round btn-sm btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div> -->
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm">
+
+                        <br>
+                        <legend>Individuo</legend>
+                        <br>
+
+                        <div class="row" *ngIf="individuo.id">
+                            <div class="col-md-10 col-md-offset-1">
+                                <div class="card">
+                                    <div class="header">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <h4 class="title">Individuo {{individuo.id}}</h4>
+                                            </div>
+                                            <!-- <div class="col-md-6 text-right">
+                                                <a rel="tooltip" title="Ver detalles" class="btn btn-simple btn-info btn-icon"><i class="fa fa-eye" (click)="detallesIndividuo()"></i></a>
+                                            </div> -->
+                                        </div>
+                                        <!-- <p class="category"></p> -->
+                                    </div>
+                                    <div class="content table-responsive table-full-width" style="margin-top: 8px;">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                  <!-- <th *ngFor="let cell of tableData3.headerRow">{{ cell }}</th> -->
+                                                  <th>Especie</th>
+                                                  <th>DN <span style="text-transform: lowercase;">(cm)</span></th>
+                                                  <th>AL <span style="text-transform: lowercase;">(m)</span></th>
+                                                </tr>
+                                            </thead>
+                                          <tbody>
+                                                <tr class="success" *ngFor="let row of tableData3.dataRows; let i = index">
+                                                    <!-- <td>{{row.id}}</td> -->
+                                                    <td style="font-size: smaller;">{{row.especie.nombre_cientifico}}</td>
+                                                    <td>{{row.diametro_normal | number: '1.2-2'}}</td>
+                                                    <td>{{row.altura_total | number: '1.2-2'}}</td>
+                                                </tr>
+                                          </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <br>
+                        <legend>Tipo de Daño</legend>
+                        <br>
+
+                        <div class="row">
+
+                            <div class="col-md-10 col-md-offset-1">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Tipo de daño
+                                        <!-- <span class="star">*</span> -->
+                                    </label>
+                                    <select class="form-control" 
+                                            name="_cat_danio_id"
+                                            formControlName="cat_danio_id" 
+                                            required="true">
+                                        <option selected="" disabled="">- Tipo -</option>
+                                        <option *ngFor="let item of danios" [value]="item.id">{{item.tipo}}</option>
+                                    </select>
+                                </div>        
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-10 col-md-offset-1">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Descripción de daño
+                                        <!-- <span class="star">*</span> -->
+                                    </label>
+                                    <select class="form-control" 
+                                            name="_cat_danio_tipo_id"
+                                            formControlName="cat_danio_tipo_id" 
+                                            required="true">
+                                        <option selected="" disabled="">- Tipo -</option>
+                                        <option *ngFor="let item of danio_items" [value]="item.id">{{item.tipo}}</option>
+                                    </select>
+                                </div>        
+                            </div>
+
+                        </div>
+
+                        <br>
+                        <legend>Descripción</legend>
+                        <br>
+
+                        <div class="row">
+                            <div class="col-md-10 col-md-offset-1">
+
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Descripción de evidencia
+                                        <!-- <span class="star">*</span> -->
+                                    </label>
+                                    <textarea   rows="5" 
+                                                class="form-control" 
+                                                placeholder="Descripción de evidencia" 
+                                                name="_motivo"
+                                                formControlName="motivo" 
+                                                required="true"
+                                                style="height: 5rem !important;"></textarea>
+                                </div>  
+
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Observaciones</label>
+                                    <textarea   rows="5" 
+                                                class="form-control" 
+                                                placeholder="Observaciones" 
+                                                name="_observaciones"
+                                                formControlName="observaciones" 
+                                                style="height: 5rem !important;"></textarea>
+                                </div>
+
+                            </div>
+
+                        </div>
+                        
+                        
+
+                        <br>
+                        <legend>Imágenes</legend>
+                        <br>
+
+                        <!-- <div class="row">
+                            <div class="col-md-10 col-md-offset-1 text-center">
+                                <div class="form-group">
+                                    <button type="button" class="btn btn-wd btn-success" style="width: 80%;" (click)="cargarImagen()" [disabled]="tableData4.dataRows.length == 5">
+                                        <span class="btn-label">
+                                            <i class="fa fa-file-image-o"></i>
+                                        </span>
+                                        Cargar imagen
+                                    </button>
+
+                                </div>  
+                            </div>
+                        </div> -->
+
+                        <div class="row" [hidden]="true">
+                            <div class="col-md-12">
+                              <input type="file" name="image" id="fileInputImagen" (change)="capturarFile($event)" #fileInputImagen accept="image/*" style="display: none;">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-10 col-md-offset-1">
+
+                                <div class="content table-responsive table-full-width">
+                                    <table class="table table-bigboy">
+                                            <thead>
+                                                <tr>
+                                                    <th class="text-center">{{ tableData4.headerRow[0] }}</th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                          <tbody>
+                                              <tr *ngFor="let row of tableData4.dataRows; let i = index">
+                                                  <td>
+                                                      <div class="img-container">
+                                                          <img src="{{row.url}}" alt="...">
+                                                      </div>
+                                                  </td>
+                                                  <td>
+                                                      <button type="button" rel="tooltip" data-placement="left" title="Ver" class="btn btn-success btn-xs btn-simple btn-icon" (click)="verImg(row, i)">
+                                                          <i class="fa fa-image"></i>
+                                                      </button>
+                                                      <!-- <button type="button" rel="tooltip" data-placement="left" title="Elimimar" class="btn btn-danger btn-simple btn-icon " (click)="aEliminarImg(row, i)">
+                                                          <i class="fa fa-times"></i>
+                                                      </button> -->
+                                                  </td>
+                                              </tr>
+                                          </tbody>
+                                    </table>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <br>
+                        <legend>Nivel de categoría del daño</legend>
+                        <br>
+
+                        <div class="row">
+
+                            <div class="col-md-4 col-md-offset-4 col-sm-2 col-sm-offset-9 col-xs-9 col-xs-offset-2">
+                                <div style="font-size: 18px">
+                                    <div *ngIf="myForm.value.nivel == 1">
+                                        Bajo <i class="fa fa-heartbeat" style="color: #f9d600"></i>
+                                    </div>
+                                    <div *ngIf="myForm.value.nivel == 2">
+                                        Medio <i class="fa fa-heartbeat" style="color: #fb0c06"></i>
+                                    </div>
+                                    <div *ngIf="myForm.value.nivel == 3">
+                                        Alto <i class="fa fa-heartbeat" style="color: #000000"></i>
+                                    </div>
+                                </div>        
+                            </div>
+
+                        </div>
+
+                        <br>
+                        <legend>Fecha</legend>
+                        <br>
+
+                        <div class="row">
+                            <div class="col-md-10 col-md-offset-1">
+                                <div class="form-group">
+                                    <label class="control-label">Fecha</label>
+                                    <input class="form-control"
+                                           type="text"
+                                           name="_fecha"
+                                           placeholder="Fecha"
+                                           formControlName="fecha"
+                                           required="true"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+
+                        <br>
+                        <legend>Emisor</legend>
+                        <br>
+
+                        <div class="row">
+                            <div class="col-md-10 col-md-offset-1">
+                                <div class="form-group">
+                                    <label class="control-label">Usuario</label>
+                                    <input class="form-control"
+                                           type="text"
+                                           name="_user"
+                                           placeholder="Usuario"
+                                           formControlName="user"
+                                           required="true"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+
+                        <br *ngIf="tableData6.dataRows.length > 0" >
+                        <legend *ngIf="tableData6.dataRows.length > 0" >Tratamientos asociados</legend>
+                        <br *ngIf="tableData6.dataRows.length > 0" >
+
+                        <div  *ngIf="tableData6.dataRows.length > 0" class="row">
+                            <div class="col-md-10 col-md-offset-1">
+                                <div class="content table-full-width mi-tabla-movil">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                              <th>{{ tableData6.headerRow[0] }}</th>
+                                              <th>{{ tableData6.headerRow[1] }}</th>
+                                              <th>{{ tableData6.headerRow[2] }}</th>
+                                            </tr>
+                                        </thead>
+                                      <tbody>
+                                            <tr *ngFor="let row of tableData6.dataRows; let i = index">
+                                                <td data-titulo="# ">{{row.id}}</td>
+                                                <td data-titulo="Tto.">{{row.tipo_trat.tipo}}</td>
+                                                <td data-titulo="Status">{{row.status_aux}}</td>
+                                            </tr>
+                                      </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <br>
+                        <div class="row">
+                            <div class="col-md-10 col-md-offset-1">
+                                <div class="card card-plain">
+                                    <div class="footer text-center">
+                                        <button type="button" class="btn btn-primary" (click)="sugerirTratmiento()" style="width: 80%;">
+                                            <span class="btn-label">
+                                                <i class="fa fa-stethoscope"></i>
+                                            </span>
+                                            Sugerir Tratamiento
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        
+                        <!-- <br>
+                        <div class="category"><span class="star">*</span> Campos requeridos</div> -->
+                        <br>
+
+                        <!-- <button type="button" class="btn btn-fill btn-info" (click)="guardar()">Aceptar</button> -->
+                    </form>
+                </div>
+            </div> <!-- end card -->
+
+        </div> <!--  end col-md-6  -->
+    </div> <!-- end row -->
+
+</div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="myModalImg" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+<div class="modal-dialog modal-lg modal-vertical-center" role="document">
+  <div class="modal-content">
+    <!-- <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      <h4 class="modal-title" id="myModalLabel">&nbsp;</h4>
+    </div> -->
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <img src="{{url_img}}" alt="..." style="max-width: 100%; height: auto;" data-dismiss="modal">
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-default btn-simple" data-dismiss="modal">Atrás</button>
+    </div>
+  </div>
+</div>
+</div>

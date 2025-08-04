@@ -1,0 +1,371 @@
+<div class="main-content">
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="card card-wizard" id="wizardCardDanio">
+                <form [formGroup]="myForm" id="wizardFormDanio" method="" action="">
+
+                <div class="row">
+                    <div class="col-md-12 text-left">
+
+                        <button type="button" class="btn btn-tn btn-round btn-fill" (click)="goBack()" style="margin-left: 10px; margin-top: 10px;">
+                            <span class="btn-label">
+                                <i class="fa fa-arrow-left"></i>
+                            </span>
+                            Atrás
+                        </button>
+                        
+                    </div>
+                </div>
+
+                <div class="header text-center">
+                    
+                    <h3 class="title">Reportar Daño</h3>
+                    <!-- <p class="category">Split a complicated flow in multiple steps</p> -->
+                </div>
+
+                <div class="content">
+                    <ul class="nav">
+                        
+                        <li>
+                            <a href="#tab1_danio" data-toggle="tab" 
+                            style="display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                text-align: center;">
+                                Individuo <span style="font-size: smaller;">paso 1</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#tab2_danio" data-toggle="tab"
+                            style="display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                text-align: center;">
+                            Tipo <span style="font-size: smaller;">paso 2</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#tab3_danio" data-toggle="tab"
+                            style="display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                text-align: center;">
+                            Descripción <span style="font-size: smaller;">paso 3</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#tab4_danio" data-toggle="tab"
+                            style="display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                text-align: center;">
+                            Imagenes <span style="font-size: smaller;">paso 4</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#tab5_danio" data-toggle="tab"
+                            style="display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                text-align: center;">
+                            Nivel <span style="font-size: smaller;">paso 5</span>
+                            </a>
+                        </li>
+                        
+                    </ul>
+
+                    <div class="tab-content">
+
+                        <div class="tab-pane" id="tab1_danio">
+                            <!-- <h5 class="text-center">Please tell us more about yourself.</h5> -->
+
+                            <div class="row">
+                                <div class="col-md-12 text-center" style="padding-bottom: 20px;">
+                                    <img style="width: 70px; border-radius: 8px;" src="../../assets/img/vector-logo-cimmytree.svg"/>
+                                </div>
+                                <div class="col-md-10 col-md-offset-1">
+                                    <div class="form-group search-box">
+                                        <input  type="text" 
+                                                placeholder="Buscar individuo..." 
+                                                name="_individuo_num"
+                                                formControlName="individuo_num"
+                                                (keyup)="onKeyUp($event)"
+                                                class="form-control">
+                                        <button (click)="buscarIndividuo()"><img src="../../assets/img/search_green.png" alt=""></button>
+                                    </div>
+                                </div>
+                                <div class="col-md-10 col-md-offset-1" *ngIf="catalogoIndividuos.length > 0">      
+                                  <ul style="height: 150px !important; overflow-x: scroll; background-color: #fff; border : 1px solid #ccc;">
+                                    <li > -- Selecciona una opción -- </li>
+                                    <li *ngFor="let item of catalogoIndividuos"
+                                     style="cursor: pointer; margin-top: 5px;"
+                                     (click)="changeSetIndiviuo(item.id)">
+                                      {{item.id}} - {{item.especie.nombre_cientifico}} - {{item.especie.nombre_comun}}
+                                    </li>
+                                  </ul>
+                                </div>
+                            </div>
+
+                            <br>
+                            <div class="row" *ngIf="individuo.id">
+                                <div class="col-md-10 col-md-offset-1">
+                                    <div class="card">
+                                        <div class="header">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <h4 class="title">Individuo {{individuo.id}}</h4>
+                                                </div>
+                                                <!-- <div class="col-md-6 text-right">
+                                                    <a rel="tooltip" title="Ver detalles" class="btn btn-simple btn-info btn-icon"><i class="fa fa-eye" (click)="detallesIndividuo()"></i></a>
+                                                </div> -->
+                                            </div>
+                                            <!-- <p class="category"></p> -->
+                                        </div>
+                                        <div class="content table-responsive table-full-width" style="margin-top: 8px;">
+                                            <table class="table table-hover">
+                                                <thead>
+                                                    <tr>
+                                                      <!-- <th *ngFor="let cell of tableData3.headerRow">{{ cell }}</th> -->
+                                                      <th>Especie</th>
+                                                      <th>DN <span style="text-transform: lowercase;">(cm)</span></th>
+                                                      <th>AL <span style="text-transform: lowercase;">(m)</span></th>
+                                                    </tr>
+                                                </thead>
+                                              <tbody>
+                                                    <tr class="success" *ngFor="let row of tableData3.dataRows; let i = index">
+                                                        <!-- <td>{{row.id}}</td> -->
+                                                        <td style="font-size: smaller;">{{row.especie.nombre_cientifico}}</td>
+                                                        <td>{{row.diametro_normal | number: '1.2-2'}}</td>
+                                                        <td>{{row.altura_total | number: '1.2-2'}}</td>
+                                                    </tr>
+                                              </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="tab-pane" id="tab2_danio">
+                            <h5 class="text-center">Seleccione el tipo de daño.</h5>
+                            <br>
+
+                            <div class="row">
+
+                                <div class="col-md-10 col-md-offset-1">
+                                    <div class="form-group" [ngClass]="displayFieldCss(myForm, 'cat_danio_id')">
+                                        <label  for="" class="control-label">Tipo de daño
+                                            <span class="star">*</span>
+                                        </label>
+                                        <select class="form-control" 
+                                                name="_cat_danio_id"
+                                                formControlName="cat_danio_id" (change)="changeDanio($event.target.value)">
+                                            <option selected="" disabled="">- Tipo -</option>
+                                            <option *ngFor="let item of danios" [value]="item.id">{{item.tipo}}</option>
+                                        </select>
+                                    </div>        
+                                </div>
+
+                            </div>
+
+                            <div class="row" [hidden]="myForm.value.cat_danio_id == ''">
+
+                                <div class="col-md-10 col-md-offset-1">
+                                    <div class="form-group" [ngClass]="displayFieldCss(myForm, 'cat_danio_tipo_id')">
+                                        <label  for="" class="control-label">Descripción de daño
+                                            <span class="star">*</span>
+                                        </label>
+                                        <select class="form-control" 
+                                                name="_cat_danio_tipo_id"
+                                                formControlName="cat_danio_tipo_id" >
+                                            <option selected="" disabled="">- Tipo -</option>
+                                            <option *ngFor="let item of danio_items" [value]="item.id">{{item.tipo}}</option>
+                                        </select>
+                                    </div>        
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="tab-pane" id="tab3_danio">
+                            <!-- <h5 class="text-center">Please give us more details about your platform.</h5> -->
+                            <div class="row">
+                                <div class="col-md-10 col-md-offset-1">
+
+                                    <div class="form-group" [ngClass]="displayFieldCss(myForm, 'motivo')">
+                                        <label  for="" class="control-label">Descripción de evidencia
+                                            <span class="star">*</span>
+                                        </label>
+                                        <textarea   rows="5" 
+                                                    class="form-control" 
+                                                    placeholder="Descripción de evidencia" 
+                                                    name="_motivo"
+                                                    formControlName="motivo" 
+                                                    style="height: 5rem !important;"></textarea>
+                                    </div> 
+
+                                    <div class="form-group">
+                                        <label  for="" class="control-label">Observaciones</label>
+                                        <textarea   rows="5" 
+                                                    class="form-control" 
+                                                    placeholder="Observaciones" 
+                                                    name="_observaciones"
+                                                    formControlName="observaciones" 
+                                                    style="height: 5rem !important;"></textarea>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="tab-pane" id="tab4_danio">
+                            <h5 class="text-center">Debe adjuntar de tres a cinco imágenes que justifiquen los motivos del reporte.</h5>
+                            <br>
+
+                            <div class="row">
+                                <div class="col-md-10 col-md-offset-1 text-center">
+                                    <div class="form-group">
+                                        <button type="button" class="btn btn-wd btn-success" style="width: 80%;" (click)="cargarImagen()" [disabled]="tableData4.dataRows.length == 5">
+                                            <span class="btn-label">
+                                                <i class="fa fa-file-image-o"></i>
+                                            </span>
+                                            Cargar imagen
+                                        </button>
+
+                                    </div>  
+                                </div>
+                            </div>
+
+                            <div class="row" [hidden]="true">
+                                <div class="col-md-12">
+                                  <input type="file" name="image" id="fileInputImagen" (change)="capturarFile($event)" #fileInputImagen accept="image/*" style="display: none;">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+
+                                    <div class="content table-responsive table-full-width">
+                                        <table class="table table-bigboy">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="text-center">{{ tableData4.headerRow[0] }}</th>
+                                                        <th></th>
+                                                    </tr>
+                                                </thead>
+                                              <tbody>
+                                                  <tr *ngFor="let row of tableData4.dataRows; let i = index">
+                                                      <td>
+                                                          <div class="img-container">
+                                                              <img src="{{row.url}}" alt="...">
+                                                          </div>
+                                                      </td>
+                                                      <td>
+
+                                                        <div style="display: flex; flex-direction: column; align-items: flex-end;">
+                                                          <button type="button" rel="tooltip" data-placement="left" title="Ver" class="btn btn-success btn-xs btn-simple btn-icon" (click)="verImg(row, i)" style="margin-bottom: 5px;">
+                                                              <i class="fa fa-image"></i>
+                                                          </button>
+                                                          <button type="button" rel="tooltip" data-placement="left" title="Elimimar" class="btn btn-danger btn-xs btn-simple btn-icon " (click)="aEliminarImg(row, i)" style="margin-bottom: 5px;">
+                                                              <i class="fa fa-times"></i>
+                                                          </button>
+                                                        </div>
+                                                      </td>
+                                                  </tr>
+                                              </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+
+                        </div> 
+
+                        <div class="tab-pane" id="tab5_danio">
+                            <h5 class="text-center">Seleccione el nivel de categoría del daño.</h5>
+                            <br>
+
+                            <!-- <div class="row">
+
+                                <div class="col-md-10 col-md-offset-1">
+                                    <div class="form-group" [ngClass]="displayFieldCss(myForm, 'nivel')">
+                                        <label  for="" class="control-label">Nivel de categoría
+                                            <span class="star">*</span>
+                                        </label>
+                                        <select class="form-control" 
+                                                name="_nivel"
+                                                formControlName="nivel">
+                                            <option selected="" disabled="">- Nivel -</option>
+                                            <option *ngFor="let item of niveles" [value]="item.id" style="color: {{item.color}}"><i class="fa fa-tree"></i> {{item.nivel}}</option>
+                                        </select>
+                                    </div>        
+                                </div>
+
+                            </div> -->
+
+                            <div class="row">
+
+                                <div class="col-md-4 col-md-offset-4 col-sm-2 col-sm-offset-9 col-xs-9 col-xs-offset-2">
+                                    <div class="form-group" [ngClass]="displayFieldCss(myForm, 'nivel')">
+                                        <!-- <label  for="" class="control-label">Nivel de urgencia
+                                            <span class="star">*</span>
+                                        </label> -->
+                                        <div class="radio" *ngFor="let item of niveles; let i = index">
+                                            <input type="radio" name="radio" id="radio{{i}}" value="{{item.id}}" formControlName="nivel">
+                                            <label for="radio{{i}}">
+                                                &nbsp;{{item.nivel}} <i class="fa fa-heartbeat" style="color: {{item.color}}"></i> 
+                                            </label>
+                                        </div>
+                                    </div>        
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <button type="button" class="btn btn-default btn-fill btn-wd btn-back pull-left">Atrás</button>
+
+                    <button type="button" class="btn btn-info btn-fill btn-wd btn-next pull-right">Siguiente</button>
+                    <button type="button" class="btn btn-info btn-fill btn-wd btn-finish pull-right" click="onFinishWizard()">Aceptar</button>
+
+                    <div class="clearfix"></div>
+                </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="myModalImg" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+<div class="modal-dialog modal-lg modal-vertical-center" role="document">
+  <div class="modal-content">
+    <!-- <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      <h4 class="modal-title" id="myModalLabel">&nbsp;</h4>
+    </div> -->
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <img src="{{url_img}}" alt="..." style="max-width: 100%; height: auto;" data-dismiss="modal">
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-default btn-simple" data-dismiss="modal">Atrás</button>
+    </div>
+  </div>
+</div>
+</div>

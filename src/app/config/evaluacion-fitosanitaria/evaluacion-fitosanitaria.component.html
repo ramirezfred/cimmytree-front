@@ -1,0 +1,1349 @@
+<div class="main-content" id="id_scroll">
+
+<div class="container-fluid">
+    
+    <div [hidden]="flag_vista != 1" class="row">
+        
+        <div class="col-md-12">
+            <div class="card">
+                <div class="header">
+                    <button type="button" class="btn btn-tn btn-round btn-fill" (click)="goBack()" style="display: inline-block;">
+                        <span class="btn-label">
+                            <i class="fa fa-arrow-left"></i>
+                        </span>
+                        Atrás
+                    </button>
+                    <h4 class="title" style="display: inline-block; margin-left: 5px;">Evaluación de condición fitosanitaria</h4>
+                    <!-- <p class="category">Tabs with icons and full width</p> -->
+                </div>
+                <div class="content content-full-width">
+                    <ul role="tablist" class="nav nav-tabs mi-nav">
+                        <li role="presentation" class="active">
+                            <a href="#tab11" data-toggle="tab" (click)="initTab(11)"><i class="fa fa-tree"></i> Especies</a>
+                        </li>
+                        <li>
+                            <a href="#tab1" data-toggle="tab" (click)="initTab(1)"><i class="fa fa-globe"></i> Tipo de área verde</a>
+                        </li>
+                        <li>
+                            <a href="#tab2" data-toggle="tab" (click)="initTab(2)"><i class="fa fa-map-o"></i> Forma del sitio</a>
+                        </li>
+                        <li>
+                            <a href="#tab3" data-toggle="tab" (click)="initTab(3)"><i class="fa fa-paper-plane"></i> Condición del sitio</a>
+                        </li>
+                        <li>
+                            <a href="#tab4" data-toggle="tab" (click)="initTab(4)"><i class="fa fa-heartbeat"></i> Nivel de afectación</a>
+                        </li>
+                        <li>
+                            <a href="#tab5" data-toggle="tab" (click)="initTab(5)"><i class="fa fa-fire"></i> Dominacia</a>
+                        </li>
+                        <li>
+                            <a href="#tab6" data-toggle="tab" (click)="initTab(6)"><i class="fa fa-tachometer"></i> Edad</a>
+                        </li>
+                        <li>
+                            <a href="#tab7" data-toggle="tab" (click)="initTab(7)"><i class="fa fa-leaf"></i> Condición fitosanitaria</a>
+                        </li>
+                        <li>
+                            <a href="#tab8" data-toggle="tab" (click)="initTab(8)"><i class="fa fa-pagelines"></i> Condición de follaje</a>
+                        </li>
+                        <li>
+                            <a href="#tab9" data-toggle="tab" (click)="initTab(9)"><i class="fa fa-shield"></i> Daños físicos</a>
+                        </li>
+                        <li>
+                            <a href="#tab10" data-toggle="tab" (click)="initTab(10)"><i class="fa fa-star"></i> Otros</a>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <div id="tab11" class="tab-pane active">
+
+                            <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <a class="btn btn-simple btn-info btn-icon" (click)="aCrear11()"><i class="fa fa-cube"></i>&nbsp;Crear</a>
+                                    
+                                </div>
+                            </div>
+                            <br>
+                            
+                            <div class="content table-full-width mi-tabla-movil">
+                                <table class="table">
+                                        <thead>
+                                            <tr>
+                                              <th>{{ tableData11.headerRow[0] }}</th>
+                                              <th>{{ tableData11.headerRow[1] }}</th>
+                                              <th class="text-right">{{ tableData11.headerRow[2] }}</th>
+                                            </tr>
+                                        </thead>
+                                      <tbody>
+                                          <tr *ngFor="let row of tableData11.dataRows; let i = index">
+                                              <td data-titulo="Nom. común">{{row.nombre_comun}}</td>
+                                              <td data-titulo="Nom. científico">{{row.nombre_cientifico}}</td>
+                                              <td class="text-right">
+                                                  <!-- <a rel="tooltip" title="Editar" class="btn btn-success btn-simple btn-xs" (click)="aEditar11(row, i)">
+                                                      <i class="fa fa-edit"></i>
+                                                  </a>
+                                                  <a rel="tooltip" title="Eliminar" class="btn btn-danger btn-simple btn-xs" (click)="aEliminar11(row, i)">
+                                                      <i class="fa fa-times"></i>
+                                                  </a> -->
+
+                                                  <div style="display: flex; flex-direction: column; align-items: flex-end;">
+
+                                                        <button type="button" class="btn btn-success btn-sm btn-fill btn-wd" (click)="aEditar11(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-edit"></i>
+                                                            </span>
+                                                            Editar
+                                                        </button>
+
+                                                        <button type="button" class="btn btn-danger btn-sm btn-fill btn-wd" (click)="aEliminar11(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-times"></i>
+                                                            </span>
+                                                            Eliminar
+                                                        </button>
+
+                                                    </div>
+                                              </td>
+                                          </tr>
+                                      </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div id="tab1" class="tab-pane">
+
+                            <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <a class="btn btn-simple btn-info btn-icon" (click)="aCrear1()"><i class="fa fa-cube"></i>&nbsp;Crear</a>
+                                    
+                                </div>
+                            </div>
+                            <br>
+                            
+                            <div class="content table-full-width mi-tabla-movil">
+                                <table class="table">
+                                        <thead>
+                                            <tr>
+                                              <th>{{ tableData1.headerRow[0] }}</th>
+                                              <th>{{ tableData1.headerRow[1] }}</th>
+                                              <th class="text-right">{{ tableData1.headerRow[2] }}</th>
+                                            </tr>
+                                        </thead>
+                                      <tbody>
+                                          <tr *ngFor="let row of tableData1.dataRows; let i = index">
+                                              <td data-titulo="Clave">{{row.clave}}</td>
+                                              <td data-titulo="Desc.">{{row.descripcion}}</td>
+                                              <td class="text-right">
+                                                  <!-- <a rel="tooltip" title="Editar" class="btn btn-success btn-simple btn-xs" (click)="aEditar1(row, i)">
+                                                      <i class="fa fa-edit"></i>
+                                                  </a>
+                                                  <a rel="tooltip" title="Eliminar" class="btn btn-danger btn-simple btn-xs" (click)="aEliminar1(row, i)">
+                                                      <i class="fa fa-times"></i>
+                                                  </a> -->
+
+                                                    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+
+                                                        <button type="button" class="btn btn-success btn-sm btn-fill btn-wd" (click)="aEditar1(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-edit"></i>
+                                                            </span>
+                                                            Editar
+                                                        </button>
+
+                                                        <button type="button" class="btn btn-danger btn-sm btn-fill btn-wd" (click)="aEliminar1(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-times"></i>
+                                                            </span>
+                                                            Eliminar
+                                                        </button>
+
+                                                    </div>
+
+                                              </td>
+                                          </tr>
+                                      </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div id="tab2" class="tab-pane">
+                           
+                           <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <a class="btn btn-simple btn-info btn-icon" (click)="aCrear2()"><i class="fa fa-cube"></i>&nbsp;Crear</a>
+                                    
+                                </div>
+                            </div>
+                            <br>
+                            
+                            <div class="content table-full-width mi-tabla-movil">
+                                <table class="table">
+                                        <thead>
+                                            <tr>
+                                              <th>{{ tableData2.headerRow[0] }}</th>
+                                              <th>{{ tableData2.headerRow[1] }}</th>
+                                              <th class="text-right">{{ tableData2.headerRow[2] }}</th>
+                                            </tr>
+                                        </thead>
+                                      <tbody>
+                                          <tr *ngFor="let row of tableData2.dataRows; let i = index">
+                                              <td data-titulo="Clave">{{row.clave}}</td>
+                                              <td data-titulo="Desc.">{{row.descripcion}}</td>
+                                              <td class="text-right">
+                                                  <!-- <a rel="tooltip" title="Editar" class="btn btn-success btn-simple btn-xs" (click)="aEditar2(row, i)">
+                                                      <i class="fa fa-edit"></i>
+                                                  </a>
+                                                  <a rel="tooltip" title="Eliminar" class="btn btn-danger btn-simple btn-xs" (click)="aEliminar2(row, i)">
+                                                      <i class="fa fa-times"></i>
+                                                  </a> -->
+
+                                                    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+
+                                                        <button type="button" class="btn btn-success btn-sm btn-fill btn-wd" (click)="aEditar2(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-edit"></i>
+                                                            </span>
+                                                            Editar
+                                                        </button>
+
+                                                        <button type="button" class="btn btn-danger btn-sm btn-fill btn-wd" (click)="aEliminar2(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-times"></i>
+                                                            </span>
+                                                            Eliminar
+                                                        </button>
+
+                                                    </div>
+
+                                              </td>
+                                          </tr>
+                                      </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div id="tab3" class="tab-pane">
+                           
+                           <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <a class="btn btn-simple btn-info btn-icon" (click)="aCrear3()"><i class="fa fa-cube"></i>&nbsp;Crear</a>
+                                    
+                                </div>
+                            </div>
+                            <br>
+                            
+                            <div class="content table-full-width mi-tabla-movil">
+                                <table class="table">
+                                        <thead>
+                                            <tr>
+                                              <th>{{ tableData3.headerRow[0] }}</th>
+                                              <th>{{ tableData3.headerRow[1] }}</th>
+                                              <th class="text-right">{{ tableData3.headerRow[2] }}</th>
+                                            </tr>
+                                        </thead>
+                                      <tbody>
+                                          <tr *ngFor="let row of tableData3.dataRows; let i = index">
+                                              <td data-titulo="Clave">{{row.clave}}</td>
+                                              <td data-titulo="Desc.">{{row.descripcion}}</td>
+                                              <td class="text-right">
+                                                  <!-- <a rel="tooltip" title="Editar" class="btn btn-success btn-simple btn-xs" (click)="aEditar3(row, i)">
+                                                      <i class="fa fa-edit"></i>
+                                                  </a>
+                                                  <a rel="tooltip" title="Eliminar" class="btn btn-danger btn-simple btn-xs" (click)="aEliminar3(row, i)">
+                                                      <i class="fa fa-times"></i>
+                                                  </a> -->
+
+                                                    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+
+                                                        <button type="button" class="btn btn-success btn-sm btn-fill btn-wd" (click)="aEditar3(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-edit"></i>
+                                                            </span>
+                                                            Editar
+                                                        </button>
+
+                                                        <button type="button" class="btn btn-danger btn-sm btn-fill btn-wd" (click)="aEliminar3(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-times"></i>
+                                                            </span>
+                                                            Eliminar
+                                                        </button>
+
+                                                    </div>
+
+                                              </td>
+                                          </tr>
+                                      </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div id="tab4" class="tab-pane">
+                           
+                           <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <a class="btn btn-simple btn-info btn-icon" (click)="aCrear4()"><i class="fa fa-cube"></i>&nbsp;Crear</a>
+                                    
+                                </div>
+                            </div>
+                            <br>
+                            
+                            <div class="content table-full-width mi-tabla-movil">
+                                <table class="table">
+                                        <thead>
+                                            <tr>
+                                              <th>{{ tableData4.headerRow[0] }}</th>
+                                              <th>{{ tableData4.headerRow[1] }}</th>
+                                              <th>{{ tableData4.headerRow[2] }}</th>
+                                              <th class="text-right">{{ tableData4.headerRow[3] }}</th>
+                                            </tr>
+                                        </thead>
+                                      <tbody>
+                                          <tr *ngFor="let row of tableData4.dataRows; let i = index">
+                                              <td data-titulo="Nivel">{{row.nivel}}</td>
+                                              <td data-titulo="% En Copa">{{row.porcentaje}}</td>
+                                              <td data-titulo="Grado">{{row.grado}}</td>
+                                              <td class="text-right">
+                                                  <!-- <a rel="tooltip" title="Editar" class="btn btn-success btn-simple btn-xs" (click)="aEditar4(row, i)">
+                                                      <i class="fa fa-edit"></i>
+                                                  </a>
+                                                  <a rel="tooltip" title="Eliminar" class="btn btn-danger btn-simple btn-xs" (click)="aEliminar4(row, i)">
+                                                      <i class="fa fa-times"></i>
+                                                  </a> -->
+
+                                                    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+
+                                                        <button type="button" class="btn btn-success btn-sm btn-fill btn-wd" (click)="aEditar4(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-edit"></i>
+                                                            </span>
+                                                            Editar
+                                                        </button>
+
+                                                        <button type="button" class="btn btn-danger btn-sm btn-fill btn-wd" (click)="aEliminar4(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-times"></i>
+                                                            </span>
+                                                            Eliminar
+                                                        </button>
+
+                                                    </div>
+
+                                              </td>
+                                          </tr>
+                                      </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div id="tab5" class="tab-pane">
+                           
+                           <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <a class="btn btn-simple btn-info btn-icon" (click)="aCrear5()"><i class="fa fa-cube"></i>&nbsp;Crear</a>
+                                    
+                                </div>
+                            </div>
+                            <br>
+                            
+                            <div class="content table-full-width mi-tabla-movil">
+                                <table class="table">
+                                        <thead>
+                                            <tr>
+                                              <th>{{ tableData5.headerRow[0] }}</th>
+                                              <th>{{ tableData5.headerRow[1] }}</th>
+                                              <th class="text-right">{{ tableData5.headerRow[2] }}</th>
+                                            </tr>
+                                        </thead>
+                                      <tbody>
+                                          <tr *ngFor="let row of tableData5.dataRows; let i = index">
+                                              <td data-titulo="Clase">{{row.clase}}</td>
+                                              <td data-titulo="Desc.">{{row.descripcion}}</td>
+                                              <td class="text-right">
+                                                  <!-- <a rel="tooltip" title="Editar" class="btn btn-success btn-simple btn-xs" (click)="aEditar5(row, i)">
+                                                      <i class="fa fa-edit"></i>
+                                                  </a>
+                                                  <a rel="tooltip" title="Eliminar" class="btn btn-danger btn-simple btn-xs" (click)="aEliminar5(row, i)">
+                                                      <i class="fa fa-times"></i>
+                                                  </a> -->
+
+                                                    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+
+                                                        <button type="button" class="btn btn-success btn-sm btn-fill btn-wd" (click)="aEditar5(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-edit"></i>
+                                                            </span>
+                                                            Editar
+                                                        </button>
+
+                                                        <button type="button" class="btn btn-danger btn-sm btn-fill btn-wd" (click)="aEliminar5(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-times"></i>
+                                                            </span>
+                                                            Eliminar
+                                                        </button>
+
+                                                    </div>
+
+                                              </td>
+                                          </tr>
+                                      </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div id="tab6" class="tab-pane">
+                           
+                           <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <a class="btn btn-simple btn-info btn-icon" (click)="aCrear6()"><i class="fa fa-cube"></i>&nbsp;Crear</a>
+                                    
+                                </div>
+                            </div>
+                            <br>
+                            
+                            <div class="content table-full-width mi-tabla-movil">
+                                <table class="table">
+                                        <thead>
+                                            <tr>
+                                              <th>{{ tableData6.headerRow[0] }}</th>
+                                              <th>{{ tableData6.headerRow[1] }}</th>
+                                              <th class="text-right">{{ tableData6.headerRow[2] }}</th>
+                                            </tr>
+                                        </thead>
+                                      <tbody>
+                                          <tr *ngFor="let row of tableData6.dataRows; let i = index">
+                                              <td data-titulo="Clave">{{row.clave}}</td>
+                                              <td data-titulo="Desc.">{{row.descripcion}}</td>
+                                              <td class="text-right">
+                                                  <!-- <a rel="tooltip" title="Editar" class="btn btn-success btn-simple btn-xs" (click)="aEditar6(row, i)">
+                                                      <i class="fa fa-edit"></i>
+                                                  </a>
+                                                  <a rel="tooltip" title="Eliminar" class="btn btn-danger btn-simple btn-xs" (click)="aEliminar6(row, i)">
+                                                      <i class="fa fa-times"></i>
+                                                  </a> -->
+
+                                                    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+
+                                                        <button type="button" class="btn btn-success btn-sm btn-fill btn-wd" (click)="aEditar6(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-edit"></i>
+                                                            </span>
+                                                            Editar
+                                                        </button>
+
+                                                        <button type="button" class="btn btn-danger btn-sm btn-fill btn-wd" (click)="aEliminar6(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-times"></i>
+                                                            </span>
+                                                            Eliminar
+                                                        </button>
+
+                                                    </div>
+
+                                              </td>
+                                          </tr>
+                                      </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div id="tab7" class="tab-pane">
+                           
+                           <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <a class="btn btn-simple btn-info btn-icon" (click)="aCrear7()"><i class="fa fa-cube"></i>&nbsp;Crear</a>
+                                    
+                                </div>
+                            </div>
+                            <br>
+                            
+                            <div class="content table-full-width mi-tabla-movil">
+                                <table class="table">
+                                        <thead>
+                                            <tr>
+                                              <th>{{ tableData7.headerRow[0] }}</th>
+                                              <th>{{ tableData7.headerRow[1] }}</th>
+                                              <th class="text-right">{{ tableData7.headerRow[2] }}</th>
+                                            </tr>
+                                        </thead>
+                                      <tbody>
+                                          <tr *ngFor="let row of tableData7.dataRows; let i = index">
+                                              <td data-titulo="Clave">{{row.clave}}</td>
+                                              <td data-titulo="Desc.">{{row.descripcion}}</td>
+                                              <td class="text-right">
+                                                  <!-- <a rel="tooltip" title="Editar" class="btn btn-success btn-simple btn-xs" (click)="aEditar7(row, i)">
+                                                      <i class="fa fa-edit"></i>
+                                                  </a>
+                                                  <a rel="tooltip" title="Eliminar" class="btn btn-danger btn-simple btn-xs" (click)="aEliminar7(row, i)">
+                                                      <i class="fa fa-times"></i>
+                                                  </a> -->
+
+                                                    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+
+                                                        <button type="button" class="btn btn-success btn-sm btn-fill btn-wd" (click)="aEditar7(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-edit"></i>
+                                                            </span>
+                                                            Editar
+                                                        </button>
+
+                                                        <button type="button" class="btn btn-danger btn-sm btn-fill btn-wd" (click)="aEliminar7(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-times"></i>
+                                                            </span>
+                                                            Eliminar
+                                                        </button>
+
+                                                    </div>
+
+                                              </td>
+                                          </tr>
+                                      </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div id="tab8" class="tab-pane">
+                           
+                           <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <a class="btn btn-simple btn-info btn-icon" (click)="aCrear8()"><i class="fa fa-cube"></i>&nbsp;Crear</a>
+                                    
+                                </div>
+                            </div>
+                            <br>
+                            
+                            <div class="content table-full-width mi-tabla-movil">
+                                <table class="table">
+                                        <thead>
+                                            <tr>
+                                              <th>{{ tableData8.headerRow[0] }}</th>
+                                              <th>{{ tableData8.headerRow[1] }}</th>
+                                              <th class="text-right">{{ tableData8.headerRow[2] }}</th>
+                                            </tr>
+                                        </thead>
+                                      <tbody>
+                                          <tr *ngFor="let row of tableData8.dataRows; let i = index">
+                                              <td data-titulo="Clave">{{row.clave}}</td>
+                                              <td data-titulo="Desc.">{{row.descripcion}}</td>
+                                              <td class="text-right">
+                                                  <!-- <a rel="tooltip" title="Editar" class="btn btn-success btn-simple btn-xs" (click)="aEditar8(row, i)">
+                                                      <i class="fa fa-edit"></i>
+                                                  </a>
+                                                  <a rel="tooltip" title="Eliminar" class="btn btn-danger btn-simple btn-xs" (click)="aEliminar8(row, i)">
+                                                      <i class="fa fa-times"></i>
+                                                  </a> -->
+
+                                                    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+
+                                                        <button type="button" class="btn btn-success btn-sm btn-fill btn-wd" (click)="aEditar8(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-edit"></i>
+                                                            </span>
+                                                            Editar
+                                                        </button>
+
+                                                        <button type="button" class="btn btn-danger btn-sm btn-fill btn-wd" (click)="aEliminar8(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-times"></i>
+                                                            </span>
+                                                            Eliminar
+                                                        </button>
+
+                                                    </div>
+                                              </td>
+                                          </tr>
+                                      </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div id="tab9" class="tab-pane">
+                           
+                           <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <a class="btn btn-simple btn-info btn-icon" (click)="aCrear9()"><i class="fa fa-cube"></i>&nbsp;Crear</a>
+                                    
+                                </div>
+                            </div>
+                            <br>
+                            
+                            <div class="content table-full-width mi-tabla-movil">
+                                <table class="table">
+                                        <thead>
+                                            <tr>
+                                              <th>{{ tableData9.headerRow[0] }}</th>
+                                              <th>{{ tableData9.headerRow[1] }}</th>
+                                              <th class="text-right">{{ tableData9.headerRow[2] }}</th>
+                                            </tr>
+                                        </thead>
+                                      <tbody>
+                                          <tr *ngFor="let row of tableData9.dataRows; let i = index">
+                                              <td data-titulo="Clave">{{row.clave}}</td>
+                                              <td data-titulo="Desc.">{{row.descripcion}}</td>
+                                              <td class="text-right">
+                                                  <!-- <a rel="tooltip" title="Editar" class="btn btn-success btn-simple btn-xs" (click)="aEditar9(row, i)">
+                                                      <i class="fa fa-edit"></i>
+                                                  </a>
+                                                  <a rel="tooltip" title="Eliminar" class="btn btn-danger btn-simple btn-xs" (click)="aEliminar9(row, i)">
+                                                      <i class="fa fa-times"></i>
+                                                  </a> -->
+
+                                                    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+
+                                                        <button type="button" class="btn btn-success btn-sm btn-fill btn-wd" (click)="aEditar9(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-edit"></i>
+                                                            </span>
+                                                            Editar
+                                                        </button>
+
+                                                        <button type="button" class="btn btn-danger btn-sm btn-fill btn-wd" (click)="aEliminar9(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-times"></i>
+                                                            </span>
+                                                            Eliminar
+                                                        </button>
+
+                                                    </div>
+
+                                              </td>
+                                          </tr>
+                                      </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                        <div id="tab10" class="tab-pane">
+                           
+                           <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <a class="btn btn-simple btn-info btn-icon" (click)="aCrear10()"><i class="fa fa-cube"></i>&nbsp;Crear</a>
+                                    
+                                </div>
+                            </div>
+                            <br>
+                            
+                            <div class="content table-full-width mi-tabla-movil">
+                                <table class="table">
+                                        <thead>
+                                            <tr>
+                                              <th>{{ tableData10.headerRow[0] }}</th>
+                                              <th>{{ tableData10.headerRow[1] }}</th>
+                                              <th class="text-right">{{ tableData10.headerRow[2] }}</th>
+                                            </tr>
+                                        </thead>
+                                      <tbody>
+                                          <tr *ngFor="let row of tableData10.dataRows; let i = index">
+                                              <td data-titulo="Clave">{{row.clave}}</td>
+                                              <td data-titulo="Desc.">{{row.descripcion}}</td>
+                                              <td class="text-right">
+                                                  <!-- <a rel="tooltip" title="Editar" class="btn btn-success btn-simple btn-xs" (click)="aEditar10(row, i)">
+                                                      <i class="fa fa-edit"></i>
+                                                  </a>
+                                                  <a rel="tooltip" title="Eliminar" class="btn btn-danger btn-simple btn-xs" (click)="aEliminar10(row, i)">
+                                                      <i class="fa fa-times"></i>
+                                                  </a> -->
+
+                                                    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+
+                                                        <button type="button" class="btn btn-success btn-sm btn-fill btn-wd" (click)="aEditar10(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-edit"></i>
+                                                            </span>
+                                                            Editar
+                                                        </button>
+
+                                                        <button type="button" class="btn btn-danger btn-sm btn-fill btn-wd" (click)="aEliminar10(row, i)" style="margin-bottom: 5px;">
+                                                            <span class="btn-label">
+                                                                <i class="fa fa-times"></i>
+                                                            </span>
+                                                            Eliminar
+                                                        </button>
+
+                                                    </div>
+
+                                              </td>
+                                          </tr>
+                                      </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                   </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div [hidden]="flag_vista != 2" class="row">
+        <div class="col-md-6 col-md-offset-3">
+
+            <div [hidden]="flag_form != 1" class="card">
+                <div class="header">
+                    <div class="row">
+                        <!-- <div class="col-md-6">
+                            <h4 class="title">Registro</h4>
+                        </div> -->
+                        <div class="col-md-12 text-left">
+
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm1">
+                        <div class="form-group">
+                            <label  for="" class="control-label">Clave
+                                <span class="star">*</span>
+                            </label>
+                            <input type="number" placeholder="Clave" class="form-control" formControlName="clave" [class.error]="claveNoValido1" min="1">
+                            <small *ngIf="claveNoValido1" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Descripción
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Descripción" class="form-control" formControlName="descripcion" [class.error]="descripcionNoValido1">
+                            <small *ngIf="descripcionNoValido1" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="category"><span class="star">*</span> Campos requeridos</div>
+                        <br>
+
+                        <button type="button" class="btn btn-fill btn-info" (click)="guardar1()">Aceptar</button>
+                    </form>
+
+                </div>
+            </div> <!-- end card -->
+
+            <div [hidden]="flag_form != 2" class="card">
+                <div class="header">
+                    <div class="row">
+                        <!-- <div class="col-md-6">
+                            <h4 class="title">Registro</h4>
+                        </div> -->
+                        <div class="col-md-12 text-left">
+
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm2">
+                        <div class="form-group">
+                            <label  for="" class="control-label">Clave
+                                <span class="star">*</span>
+                            </label>
+                            <input type="number" placeholder="Clave" class="form-control" formControlName="clave" [class.error]="claveNoValido2" min="1">
+                            <small *ngIf="claveNoValido2" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Descripción
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Descripción" class="form-control" formControlName="descripcion" [class.error]="descripcionNoValido2">
+                            <small *ngIf="descripcionNoValido2" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="category"><span class="star">*</span> Campos requeridos</div>
+                        <br>
+
+                        <button type="button" class="btn btn-fill btn-info" (click)="guardar2()">Aceptar</button>
+                    </form>
+
+                </div>
+            </div> <!-- end card -->
+
+            <div [hidden]="flag_form != 3" class="card">
+                <div class="header">
+                    <div class="row">
+                        <!-- <div class="col-md-6">
+                            <h4 class="title">Registro</h4>
+                        </div> -->
+                        <div class="col-md-12 text-left">
+
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm3">
+                        <div class="form-group">
+                            <label  for="" class="control-label">Clave
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Clave" class="form-control" formControlName="clave" [class.error]="claveNoValido3">
+                            <small *ngIf="claveNoValido3" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Descripción
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Descripción" class="form-control" formControlName="descripcion" [class.error]="descripcionNoValido3">
+                            <small *ngIf="descripcionNoValido3" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="category"><span class="star">*</span> Campos requeridos</div>
+                        <br>
+
+                        <button type="button" class="btn btn-fill btn-info" (click)="guardar3()">Aceptar</button>
+                    </form>
+
+                </div>
+            </div> <!-- end card -->
+
+            <div [hidden]="flag_form != 4" class="card">
+                <div class="header">
+                    <div class="row">
+                        <!-- <div class="col-md-6">
+                            <h4 class="title">Registro</h4>
+                        </div> -->
+                        <div class="col-md-12 text-left">
+
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm4">
+                        <div class="form-group">
+                            <label  for="" class="control-label">Nivel
+                                <span class="star">*</span>
+                            </label>
+                            <input type="number" placeholder="Nivel" class="form-control" formControlName="nivel" [class.error]="nivelNoValido4" min="0">
+                            <small *ngIf="nivelNoValido4" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">% de afectación en la copa
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="% de afectación en la copa" class="form-control" formControlName="porcentaje" [class.error]="porcentajeNoValido4">
+                            <small *ngIf="porcentajeNoValido4" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Grado
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Grado" class="form-control" formControlName="grado" [class.error]="gradoNoValido4">
+                            <small *ngIf="gradoNoValido4" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="category"><span class="star">*</span> Campos requeridos</div>
+                        <br>
+
+                        <button type="button" class="btn btn-fill btn-info" (click)="guardar4()">Aceptar</button>
+                    </form>
+
+                </div>
+            </div> <!-- end card -->
+
+            <div [hidden]="flag_form != 5" class="card">
+                <div class="header">
+                    <div class="row">
+                        <!-- <div class="col-md-6">
+                            <h4 class="title">Registro</h4>
+                        </div> -->
+                        <div class="col-md-12 text-left">
+
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm5">
+                        <div class="form-group">
+                            <label  for="" class="control-label">Clave
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Clase" class="form-control" formControlName="clase" [class.error]="claseNoValido5">
+                            <small *ngIf="claseNoValido5" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Descripción
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Descripción" class="form-control" formControlName="descripcion" [class.error]="descripcionNoValido5">
+                            <small *ngIf="descripcionNoValido5" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="category"><span class="star">*</span> Campos requeridos</div>
+                        <br>
+
+                        <button type="button" class="btn btn-fill btn-info" (click)="guardar5()">Aceptar</button>
+                    </form>
+
+                </div>
+            </div> <!-- end card -->
+
+            <div [hidden]="flag_form != 6" class="card">
+                <div class="header">
+                    <div class="row">
+                        <!-- <div class="col-md-6">
+                            <h4 class="title">Registro</h4>
+                        </div> -->
+                        <div class="col-md-12 text-left">
+
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm6">
+                        <div class="form-group">
+                            <label  for="" class="control-label">Clave
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Clave" class="form-control" formControlName="clave" [class.error]="claveNoValido6">
+                            <small *ngIf="claveNoValido6" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Descripción
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Descripción" class="form-control" formControlName="descripcion" [class.error]="descripcionNoValido6">
+                            <small *ngIf="descripcionNoValido6" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="category"><span class="star">*</span> Campos requeridos</div>
+                        <br>
+
+                        <button type="button" class="btn btn-fill btn-info" (click)="guardar6()">Aceptar</button>
+                    </form>
+
+                </div>
+            </div> <!-- end card -->
+
+            <div [hidden]="flag_form != 7" class="card">
+                <div class="header">
+                    <div class="row">
+                        <!-- <div class="col-md-6">
+                            <h4 class="title">Registro</h4>
+                        </div> -->
+                        <div class="col-md-12 text-left">
+
+                            <button type="button" class="btn btn-tn btn-round tn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm7">
+                        <div class="form-group">
+                            <label  for="" class="control-label">Clave
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Clave" class="form-control" formControlName="clave" [class.error]="claveNoValido7">
+                            <small *ngIf="claveNoValido7" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Descripción
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Descripción" class="form-control" formControlName="descripcion" [class.error]="descripcionNoValido7">
+                            <small *ngIf="descripcionNoValido7" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="category"><span class="star">*</span> Campos requeridos</div>
+                        <br>
+
+                        <button type="button" class="btn btn-fill btn-info" (click)="guardar7()">Aceptar</button>
+                    </form>
+
+                </div>
+            </div> <!-- end card -->
+
+            <div [hidden]="flag_form != 8" class="card">
+                <div class="header">
+                    <div class="row">
+                        <!-- <div class="col-md-6">
+                            <h4 class="title">Registro</h4>
+                        </div> -->
+                        <div class="col-md-12 text-left">
+
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm8">
+                        <div class="form-group">
+                            <label  for="" class="control-label">Clave
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Clave" class="form-control" formControlName="clave" [class.error]="claveNoValido8">
+                            <small *ngIf="claveNoValido8" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Descripción
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Descripción" class="form-control" formControlName="descripcion" [class.error]="descripcionNoValido8">
+                            <small *ngIf="descripcionNoValido8" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="category"><span class="star">*</span> Campos requeridos</div>
+                        <br>
+
+                        <button type="button" class="btn btn-fill btn-info" (click)="guardar8()">Aceptar</button>
+                    </form>
+
+                </div>
+            </div> <!-- end card -->
+
+            <div [hidden]="flag_form != 9" class="card">
+                <div class="header">
+                    <div class="row">
+                        <!-- <div class="col-md-6">
+                            <h4 class="title">Registro</h4>
+                        </div> -->
+                        <div class="col-md-12 text-left">
+
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm9">
+                        <div class="form-group">
+                            <label  for="" class="control-label">Clave
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Clave" class="form-control" formControlName="clave" [class.error]="claveNoValido9">
+                            <small *ngIf="claveNoValido9" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Descripción
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Descripción" class="form-control" formControlName="descripcion" [class.error]="descripcionNoValido9">
+                            <small *ngIf="descripcionNoValido9" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="category"><span class="star">*</span> Campos requeridos</div>
+                        <br>
+
+                        <button type="button" class="btn btn-fill btn-info" (click)="guardar9()">Aceptar</button>
+                    </form>
+
+                </div>
+            </div> <!-- end card -->
+
+            <div [hidden]="flag_form != 10" class="card">
+                <div class="header">
+                    <div class="row">
+                        <!-- <div class="col-md-6">
+                            <h4 class="title">Registro</h4>
+                        </div> -->
+                        <div class="col-md-12 text-left">
+
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm10">
+                        <div class="form-group">
+                            <label  for="" class="control-label">Clave
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Clave" class="form-control" formControlName="clave" [class.error]="claveNoValido10">
+                            <small *ngIf="claveNoValido10" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Descripción
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Descripción" class="form-control" formControlName="descripcion" [class.error]="descripcionNoValido10">
+                            <small *ngIf="descripcionNoValido10" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="category"><span class="star">*</span> Campos requeridos</div>
+                        <br>
+
+                        <button type="button" class="btn btn-fill btn-info" (click)="guardar10()">Aceptar</button>
+                    </form>
+
+                </div>
+            </div> <!-- end card -->
+
+            <div [hidden]="flag_form != 11" class="card">
+                <div class="header">
+                    <div class="row">
+                        <!-- <div class="col-md-6">
+                            <h4 class="title">Registro</h4>
+                        </div> -->
+                        <div class="col-md-12 text-left">
+
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm11">
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Nombre común
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="text" placeholder="Nombre común" class="form-control" formControlName="nombre_comun" [class.error]="nombre_comunNoValido11">
+                                    <small *ngIf="nombre_comunNoValido11" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Nombre científico
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="text" placeholder="Nombre científico" class="form-control" formControlName="nombre_cientifico" [class.error]="nombre_cientificoNoValido11">
+                                    <small *ngIf="nombre_cientificoNoValido11" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Descripción
+                                        <!-- <span class="star">*</span> -->
+                                    </label>
+                                    <!-- <input type="text" placeholder="Descripción" class="form-control" formControlName="descripcion" [class.error]="descripcionNoValido11"> -->
+                                    <textarea class="form-control" placeholder="Descripción" formControlName="descripcion" [class.error]="descripcionNoValido11" style="height: 5rem !important;"></textarea>
+                                    <small *ngIf="descripcionNoValido11" class="text-danger">
+                                      Max 1000 caracteres
+                                    </small>
+                                </div>        
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="row" style="height: 300px !important;">
+                            <div class="col-md-12" style="height: 300px !important;">
+                                <div class="form-group" style="height: 300px !important;">
+                                    <!--- DEFINIER COMPONENTE DE FILE-->
+                                    <div class="wrapper" style="height: 300px !important;">
+                                      <div class="position-relative" style="height: 300px !important;">
+                                          <h3 class="etiqueta">Subir pin en formato PNG</h3>
+                                          <input class="input-file" (change)="capturarFile($event)" type="file" accept="image/png">
+                                          <div class="preview-img" *ngIf="previsualizacion" style="margin-left: 30px;">
+                                              <button class="clear-image" type="button" (click)="clearImage()" >Clear</button>
+                                              <img  [src]="previsualizacion" alt="">
+                                          </div>
+                                        
+                                          <!-- <div class="p-1">
+                                              <small>Se aceptan archivos imágenes de tipo .png</small>
+                                          </div>
+                                          <div class="wrapper-button" *ngIf="previsualizacion && estado === 'No Pagado' ">
+                                              <button type="button" class="button-subir" [disabled]="loading" (click)="subirArchivo()">
+                                                  {{(loading) ? 'Cargando.....' : 'Subir Archivo'}}
+                                              </button>
+                                          </div>
+                                          <br> -->
+                                          <!-- <div class="wrapper-button" *ngIf="previsualizacion">
+                                            <button type="button" class="button-subir" [disabled]="loading" (click)="subirArchivoV2()">
+                                                {{(loading) ? 'Cargando.....' : 'Subir Archivo V2'}}
+                                            </button>
+                                          </div> -->
+
+                                      </div>
+                                    
+                                    </div>
+
+                                </div>  
+                            </div>
+                        </div>
+
+                        <br>
+                        <div class="row" style="height: 300px !important;">
+                            <div class="col-md-12" style="height: 300px !important;">
+                                <div class="form-group" style="height: 300px !important;">
+                                    <!--- DEFINIER COMPONENTE DE FILE-->
+                                    <div class="wrapper" style="height: 300px !important;">
+                                      <div class="position-relative" style="height: 300px !important;">
+                                          <h3 class="etiqueta">Subir imagen de especie</h3>
+                                          <input class="input-file" (change)="capturarFile2($event)" type="file" accept="image/*">
+                                          <div class="preview-img" *ngIf="previsualizacion2" style="margin-left: 10px;">
+                                              <button class="clear-image" type="button" (click)="clearImage2()" >Clear</button>
+                                              <img  [src]="previsualizacion2" alt="">
+                                          </div>
+                                        
+                                          <!-- <div class="p-1">
+                                              <small>Se aceptan archivos imágenes de tipo .png</small>
+                                          </div>
+                                          <div class="wrapper-button" *ngIf="previsualizacion && estado === 'No Pagado' ">
+                                              <button type="button" class="button-subir" [disabled]="loading" (click)="subirArchivo()">
+                                                  {{(loading) ? 'Cargando.....' : 'Subir Archivo'}}
+                                              </button>
+                                          </div>
+                                          <br> -->
+                                          <!-- <div class="wrapper-button" *ngIf="previsualizacion">
+                                            <button type="button" class="button-subir" [disabled]="loading" (click)="subirArchivoV2()">
+                                                {{(loading) ? 'Cargando.....' : 'Subir Archivo V2'}}
+                                            </button>
+                                          </div> -->
+
+                                      </div>
+                                    
+                                    </div>
+
+                                </div>  
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <br>
+                                <div class="category"><span class="star">*</span> Campos requeridos</div>
+
+                                <br>
+
+                                <button type="button" class="btn btn-fill btn-info" (click)="guardar11()">Aceptar</button>        
+                            </div>
+                        </div>
+                        
+                        
+                    </form>
+
+                    
+
+                </div>
+            </div> <!-- end card -->
+            
+        </div>
+    </div>
+
+</div>
+</div>
+
+<div id="miDiv" #divCapturar [hidden]="true">
+    <canvas #canvas></canvas>
+</div>
+
+<div id="miDivPin1" #divCapturarPin1 [hidden]="true">
+    <canvas #canvasPin1></canvas>
+</div>
+
+<div id="miDivPin2" #divCapturarPin2 [hidden]="true">
+    <canvas #canvasPin2></canvas>
+</div>
+
+<div id="miDivPin3" #divCapturarPin3 [hidden]="true">
+    <canvas #canvasPin3></canvas>
+</div>
+
+<div id="miDivPin4" #divCapturarPin4 [hidden]="true">
+    <canvas #canvasPin4></canvas>
+</div>
+
+<div id="miDivPin5" #divCapturarPin5 [hidden]="true">
+    <canvas #canvasPin5></canvas>
+</div>

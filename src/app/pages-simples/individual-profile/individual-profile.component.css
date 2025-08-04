@@ -1,0 +1,20 @@
+.dancing-script-mia {
+  font-family: "Dancing Script", cursive;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+  font-size: 16px;
+}
+
+@font-face {
+    font-family: 'DancingScript';
+    src: url('../../../assets/fonts/DancingScript-VariableFont_wght.ttf');
+}
+
+.dancing-script-local {
+  font-family: "DancingScript", cursive;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+  font-size: 16px;
+}

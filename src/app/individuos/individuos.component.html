@@ -1,0 +1,550 @@
+<div class="main-content" id="id_scroll">
+<div class="container-fluid">
+
+    <div [hidden]="flag_vista != 1" class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="content">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="goBack()" style="display: inline-block;">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            <h4 class="title" style="display: inline-block; margin-left: 5px;">Lista de Individuos</h4>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <a class="btn btn-simple btn-info btn-icon" (click)="aCrear()"><i class="fa fa-tree"></i>&nbsp;Crear</a>
+                            
+                        </div>
+                    </div>
+                    <br>
+                    
+                    <div *ngIf="flag_table" class="content table-full-width fresh-datatables mi-tabla-movil">
+                        <table id="datatable-individuos" class="table " cellspacing="0" width="100%" style="width:100%">
+                            <thead>
+                                <tr>
+                                  <th>{{ dataTable.headerRow[0] }}</th>
+                                  <th>{{ dataTable.headerRow[1] }}</th>
+                                  <th>DN <span style="text-transform: lowercase;">(cm)</span></th>
+                                  <th>AL <span style="text-transform: lowercase;">(m)</span></th>
+                                  <th class="disabled-sorting text-right">{{ dataTable.headerRow[4] }}</th>
+                                </tr>
+                            </thead>
+                            <!-- <tfoot>
+                                <tr>
+                                  <th>{{ dataTable.footerRow[0] }}</th>
+                                  <th>{{ dataTable.footerRow[1] }}</th>
+                                  <th>{{ dataTable.footerRow[2] }}</th>
+                                  <th class="text-right">{{ dataTable.footerRow[3] }}</th>
+                                </tr>
+                            </tfoot> -->
+                            <tbody>
+                                <tr *ngFor="let row of dataTable.dataRows; let i = index">
+                                    <td data-titulo="No">{{row.id}}</td>
+                                    <td data-titulo="Especie">{{row.especie.nombre_cientifico}}</td>
+                                    <td data-titulo="DN (cm)">{{row.diametro_normal | number: '1.2-2'}}</td>
+                                    <td data-titulo="AL (m)">{{row.altura_total | number: '1.2-2'}}</td>
+                                    <td class="text-right">
+                                        <!-- <a class="btn btn-simple btn-info btn-icon like"><i class="fa fa-heart"></i></a> -->
+                                        <!-- <a rel="tooltip" title="Editar" class="btn btn-simple btn-warning btn-icon edit" (click)="aEditar(row, i)"><i class="fa fa-edit"></i></a>
+                                        <a rel="tooltip" title="Eliminar" class="btn btn-simple btn-danger btn-icon remove" (click)="aEliminar(row, i)"><i class="fa fa-times"></i></a> -->
+
+                                        <div style="display: flex; flex-direction: column; align-items: flex-end;">
+
+                                            <button type="button" class="btn btn-success btn-sm btn-fill btn-wd" (click)="aEditar(row, i)" style="margin-bottom: 5px;">
+                                                <span class="btn-label">
+                                                    <i class="fa fa-edit"></i>
+                                                </span>
+                                                Editar
+                                            </button>
+
+                                            <button type="button" class="btn btn-danger btn-sm btn-fill btn-wd" (click)="aEliminar(row, i)" style="margin-bottom: 5px;">
+                                                <span class="btn-label">
+                                                    <i class="fa fa-times"></i>
+                                                </span>
+                                                Eliminar
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- end content-->
+            </div>
+            <!--  end card  -->
+        </div>
+        <!-- end col-md-12 -->
+    </div>
+    <!-- end row -->
+
+    <div [hidden]="flag_vista != 2" class="row">
+        <div class="col-md-10 col-md-offset-1">
+
+            <div class="card">
+                <div class="header">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="atras()" style="display: inline-block;">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                            <h4 class="title" style="display: inline-block; margin-left: 5px;">Individuo</h4>
+                        </div>
+                        <!-- <div class="col-md-6 text-right">
+
+                            <button type="button" class="btn btn-round btn-sm btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div> -->
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm">
+
+                        <div class="row">
+
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Especie
+                                        <span class="star">*</span>
+                                    </label>
+                                    <select class="form-control" id="especie_id" formControlName="especie_id" [class.is-invalid]="especie_idNoValido">
+                                        <option disabled selected>Seleccione</option>
+                                        <option *ngFor="let item of cat_especies" [value]="item.id">{{item.nombre_cientifico}}</option>
+                                    </select>
+                                    <small *ngIf="especie_idNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div>
+                            
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Tipo de área verde
+                                        <span class="star">*</span>
+                                    </label>
+                                    <select class="form-control" id="tipo_area_verde_id" formControlName="tipo_area_verde_id" [class.is-invalid]="tipo_area_verde_idNoValido">
+                                        <option disabled selected>Seleccione</option>
+                                        <option *ngFor="let item of cat_tipos_areas_verdes" [value]="item.id">{{item.descripcion}}</option>
+                                    </select>
+                                    <small *ngIf="tipo_area_verde_idNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div>
+
+                            <!-- <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Forma del sitio
+                                        <span class="star">*</span>
+                                    </label>
+                                    <select class="form-control" id="forma_sitio_id" formControlName="forma_sitio_id" [class.is-invalid]="forma_sitio_idNoValido">
+                                        <option disabled selected>Seleccione</option>
+                                        <option *ngFor="let item of cat_formas_sitios" [value]="item.id">{{item.descripcion}}</option>
+                                    </select>
+                                    <small *ngIf="forma_sitio_idNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div>  --> 
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Condición del sitio
+                                        <span class="star">*</span>
+                                    </label>
+                                    <select class="form-control" id="condicion_sitio_id" formControlName="condicion_sitio_id" [class.is-invalid]="condicion_sitio_idNoValido">
+                                        <option disabled selected>Seleccione</option>
+                                        <option *ngFor="let item of cat_condiciones_sitios" [value]="item.id">{{item.descripcion}}</option>
+                                    </select>
+                                    <small *ngIf="condicion_sitio_idNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div> 
+
+                        </div>
+
+                        <br>
+                        <hr>
+                        <div class="row">
+                            
+                            <!-- <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Número
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="number" placeholder="Número" class="form-control" formControlName="numero" [class.error]="numeroNoValido">
+                                    <small *ngIf="numeroNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div> -->
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Diámetro normal <span style="text-transform: lowercase;">(cm)</span>
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="number" placeholder="Diámetro normal (cm)" class="form-control" formControlName="diametro_normal" [class.error]="diametro_normalNoValido" min="0">
+                                    <small *ngIf="diametro_normalNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div>
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Altura total <span style="text-transform: lowercase;">(m)</span>
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="number" placeholder="Altura total (m)" class="form-control" formControlName="altura_total" [class.error]="altura_totalNoValido" min="0">
+                                    <small *ngIf="altura_totalNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div>
+
+                        </div>
+
+                        <br>
+                        <hr>
+                        <div class="row">
+
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Coordenas UTM
+                                    </label>
+                                </div>        
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Este (x)
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="number" placeholder="Este (x)" class="form-control" formControlName="utm_a_1" [class.error]="utm_a_1NoValido" (blur)="getCoordenadasGeo()" (keyup)="coordsKeyUp()">
+                                    <small *ngIf="utm_a_1NoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Norte (y)
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="number" placeholder="Norte (y)" class="form-control" formControlName="utm_b_1" [class.error]="utm_b_1NoValido" (blur)="getCoordenadasGeo()" (keyup)="coordsKeyUp()">
+                                    <small *ngIf="utm_b_1NoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Zona
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="number" placeholder="Zona (1 - 60)" class="form-control" formControlName="utm_zona" [class.error]="utm_zonaNoValido" min="1" (blur)="getCoordenadasGeo()" (keyup)="coordsKeyUp()">
+                                    <small *ngIf="utm_zonaNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Coordenas Geográficas
+                                    </label>
+                                </div>        
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Latitud
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="text" placeholder="Latitud" class="form-control" formControlName="lat2" [class.error]="lat2NoValido">
+                                    <small *ngIf="lat2NoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div>
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Longitud
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="text" placeholder="Longitud" class="form-control" formControlName="lng2" [class.error]="lng2NoValido">
+                                    <small *ngIf="lng2NoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div>
+
+                        </div>
+
+                        <br>
+                        <hr>
+                        <div class="row">
+
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Nivel de afectación
+                                        <span class="star">*</span>
+                                    </label>
+                                    <select class="form-control" id="nivel_afectacion_id" formControlName="nivel_afectacion_id" [class.is-invalid]="nivel_afectacion_idNoValido">
+                                        <option disabled selected>Seleccione</option>
+                                        <option *ngFor="let item of cat_niveles_afectacion" [value]="item.id">{{item.porcentaje}}</option>
+                                    </select>
+                                    <small *ngIf="nivel_afectacion_idNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div>  
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Dominancia
+                                        <span class="star">*</span>
+                                    </label>
+                                    <select class="form-control" id="dominancia_id" formControlName="dominancia_id" [class.is-invalid]="dominancia_idNoValido">
+                                        <option disabled selected>Seleccione</option>
+                                        <option *ngFor="let item of cat_dominancias" [value]="item.id">{{item.descripcion}}</option>
+                                    </select>
+                                    <small *ngIf="dominancia_idNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Edad
+                                        <span class="star">*</span>
+                                    </label>
+                                    <select class="form-control" id="edad_id" formControlName="edad_id" [class.is-invalid]="edad_idNoValido">
+                                        <option disabled selected>Seleccione</option>
+                                        <option *ngFor="let item of cat_edades" [value]="item.id">{{item.descripcion}}</option>
+                                    </select>
+                                    <small *ngIf="edad_idNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>        
+                            </div>
+                            
+                        </div>
+
+                        <br>
+                        <hr>
+                        <div class="row">
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="panel-group" id="accordion">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading">
+                                            <h4 class="panel-title" style="cursor: pointer;">
+                                                <a data-target="#collapseOneHover"  data-toggle="collapse">
+                                                    Condiciones fitosanitarias
+
+                                                    <b class="caret"></b>
+                                                </a>
+                                            </h4>
+                                        </div>
+                                        <div id="collapseOneHover" class="panel-collapse collapse">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <!-- <label class="col-sm-2 control-label">Checkboxes and radios</label> -->
+                                                    <div class="col-sm-12">
+                                                        <div class="checkbox" *ngFor="let item of cat_c_fitosanitarias; let i = index" >
+                                                            <input id="cat_c_fitosanitarias{{i}}" type="checkbox" [checked]="item.checked" (click)="cat_c_fitosanitariasSel(item)">
+                                                            <label for="cat_c_fitosanitarias{{i}}">
+                                                                {{item.descripcion}}
+                                                            </label>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+
+                                </div>            
+                            </div>  
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="panel-group" id="accordion2">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading">
+                                            <h4 class="panel-title" style="cursor: pointer;">
+                                                <a data-target="#collapseOneHover2"  data-toggle="collapse">
+                                                    Condiciones de follaje
+
+                                                    <b class="caret"></b>
+                                                </a>
+                                            </h4>
+                                        </div>
+                                        <div id="collapseOneHover2" class="panel-collapse collapse">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <!-- <label class="col-sm-2 control-label">Checkboxes and radios</label> -->
+                                                    <div class="col-sm-12">
+                                                        <div class="checkbox" *ngFor="let item of cat_c_follaje; let i = index" >
+                                                            <input id="cat_c_follaje{{i}}" type="checkbox" [checked]="item.checked" (click)="cat_c_follajeSel(item)">
+                                                            <label for="cat_c_follaje{{i}}">
+                                                                {{item.descripcion}}
+                                                            </label>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+
+                                </div>            
+                            </div>
+                        </div>
+
+                        <br>
+                        <div class="row">
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="panel-group" id="accordion3">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading">
+                                            <h4 class="panel-title" style="cursor: pointer;">
+                                                <a data-target="#collapseOneHover3"  data-toggle="collapse">
+                                                    Daños físicos
+
+                                                    <b class="caret"></b>
+                                                </a>
+                                            </h4>
+                                        </div>
+                                        <div id="collapseOneHover3" class="panel-collapse collapse">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <!-- <label class="col-sm-2 control-label">Checkboxes and radios</label> -->
+                                                    <div class="col-sm-12">
+                                                        <div class="checkbox" *ngFor="let item of cat_danos_fisicos; let i = index" >
+                                                            <input id="cat_danos_fisicos{{i}}" type="checkbox" [checked]="item.checked" (click)="cat_danos_fisicosSel(item)">
+                                                            <label for="cat_danos_fisicos{{i}}">
+                                                                {{item.descripcion}}
+                                                            </label>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+
+                                </div>            
+                            </div>  
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="panel-group" id="accordion4">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading">
+                                            <h4 class="panel-title" style="cursor: pointer;">
+                                                <a data-target="#collapseOneHover4"  data-toggle="collapse">
+                                                    Otros
+
+                                                    <b class="caret"></b>
+                                                </a>
+                                            </h4>
+                                        </div>
+                                        <div id="collapseOneHover4" class="panel-collapse collapse">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <!-- <label class="col-sm-2 control-label">Checkboxes and radios</label> -->
+                                                    <div class="col-sm-12">
+                                                        <div class="checkbox" *ngFor="let item of cat_otros; let i = index" >
+                                                            <input id="cat_otros{{i}}" type="checkbox" [checked]="item.checked" (click)="cat_otrosSel(item)">
+                                                            <label for="cat_otros{{i}}">
+                                                                {{item.descripcion}}
+                                                            </label>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+
+                                </div>            
+                            </div>
+                        </div>
+
+                        <br>
+                        <div class="row">
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Atributos particulares
+                                        <!-- <span class="star">*</span> -->
+                                    </label>
+                                    <textarea class="form-control" placeholder="Atributos particulares" formControlName="atributos_part" [class.error]="atributos_partNoValido" style="height: 5rem !important;"></textarea>
+                                    <small *ngIf="atributos_partNoValido" class="text-danger">
+                                      Max 3000 caracteres
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Observaciones
+                                        <!-- <span class="star">*</span> -->
+                                    </label>
+                                    <!-- <input type="text" placeholder="Descripción" class="form-control" formControlName="observaciones" [class.error]="observacionesNoValido"> -->
+                                    <textarea class="form-control" placeholder="Observaciones" formControlName="observaciones" [class.error]="observacionesNoValido" style="height: 5rem !important;"></textarea>
+                                    <small *ngIf="observacionesNoValido" class="text-danger">
+                                      Max 3000 caracteres
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+      
+                        <br>
+                        <div class="category"><span class="star">*</span> Campos requeridos</div>
+                        <br>
+
+                        <button type="button" class="btn btn-fill btn-info" (click)="guardar()">Aceptar</button>
+                    </form>
+
+
+                </div>
+            </div> <!-- end card -->
+
+        </div> <!--  end col-md-6  -->
+    </div> <!-- end row -->
+
+</div>
+</div>
+

@@ -1,0 +1,799 @@
+<div class="wrapper wrapper-full-page">
+    <div class="full-page register-page" data-color="green" data-image="../../../assets/img/full-screen-image-2.jpg">
+
+        <style>
+
+
+            .responsive-img {
+                width: 100%;
+                overflow: hidden;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            
+
+        </style>  
+
+    <!--   you can change the color of the filter page using: data-color="blue | azure | green | orange | red | purple" -->
+        <div class="content">
+            <div class="container">
+
+                <div class="row" style="margin-top: 15px;">
+                    <div class="col-md-12 text-left">
+                        <img style="width: 60px; border-radius: 8px;" src="../assets/img/vector-logo-cimmytree.svg"/>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8 col-md-offset-2">
+                        <div class="header-text">
+                            <h2>Individuo {{individuo.id}}</h2>
+                            <h4>Evaluación fitosanitaria</h4>
+                            <hr />
+                        </div>
+                    </div>
+                </div>
+
+                <div [hidden]="!show_animacion" class="row">
+                    <div class="col-md-8 col-md-offset-2">
+                      <div class="row">
+                          <div class="col-md-12 responsive-img">
+                              <!-- <img src="https://apitree.internow.com.mx/images/trees/tree1.gif" alt="" style="width: auto; max-height: 400px; object-fit: cover; border-radius: 10px;"> -->
+                              <img src="{{src_animacion}}" alt="" style="width: auto; max-height: 400px; object-fit: cover; border-radius: 10px;" (load)="imagenCargada()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8 col-md-offset-2">
+                      <div class="row">
+                          <div class="col-md-12 responsive-img">
+                              <!-- <img src="https://apitree.internow.com.mx/images/trees/tree1.gif" alt="" style="width: auto; max-height: 400px; object-fit: cover; border-radius: 10px;"> -->
+                              <img src="{{individuo.imagen}}" alt="" style="width: auto; max-height: 400px; object-fit: cover; border-radius: 10px;">
+                              <!-- <img src="https://apitree.internow.com.mx/images_uploads/pins/pin1.02.28.24.15.01.09.png" alt="" style="width: auto; max-height: 400px; object-fit: cover; border-radius: 10px;"> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <br>
+
+                <div class="row">
+                    <div class="col-md-6 col-md-offset-3">
+
+                        <div class="row">
+                            <div class="col-md-6 col-md-offset-3">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <i class="fa fa-tree"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4 style="margin-left: 15px">Especie</h4>
+                                        <div class="text-center dancing-script-local">
+                                            {{individuo.especie.nombre_cientifico}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <i class="fa fa-globe"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4 style="margin-left: 15px">Tipo de área verde</h4>
+                                        <div class="text-center">
+                                            {{individuo.tipo_area_verde.descripcion}}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- <div class="col-md-6">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <i class="fa fa-map-o"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4 style="margin-left: 15px">Forma del sitio</h4>
+                                        <div class="text-center">
+                                            {{individuo.forma_sitio.descripcion}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> -->
+                            <div class="col-md-6">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <i class="fa fa-paper-plane"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4 style="margin-left: 15px">Condición del sitio</h4>
+                                        <div class="text-center">
+                                            {{individuo.condicion_sitio.descripcion}}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <i class="fa fa-repeat"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4 style="margin-left: 15px">Diámetro normal (cm)</h4>
+                                        <div class="text-center">
+                                            {{individuo.diametro_normal}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <i class="fa fa-arrows-v"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4 style="margin-left: 15px">Altura total (m)</h4>
+                                        <div class="text-center">
+                                            {{individuo.altura_total}}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <i class="fa fa-heartbeat"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4 style="margin-left: 15px">Nivel de afectación</h4>
+                                        <div class="text-center">
+                                            {{individuo.nivel_afectacion.porcentaje}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <!-- <i class="fa fa-fire"></i> -->
+                                            <!-- <span class="material-symbols-outlined" style="font-size: 40px;">
+                                                nature
+                                            </span> -->
+                                            <img src="../../../assets/img/icons/nature.png" alt="" style="height: 50px;">
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4>Dominacia</h4>
+                                        <div class="text-center">
+                                            {{individuo.dominancia.descripcion}}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            
+                            <div class="col-md-6 col-md-offset-3">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <i class="fa fa-tachometer"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4 style="margin-left: 15px">Edad</h4>
+                                        <div class="text-center">
+                                            {{individuo.edad.descripcion}}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            
+                            <div class="col-md-6">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <i class="fa fa-leaf"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4 style="margin-left: 15px">Condiciones fitosanitarias</h4>
+                                        <div class="text-center" *ngFor="let item of individuo.c_fitosanitarias">
+                                            {{item.descripcion}}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <i class="fa fa-pagelines"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4 style="margin-left: 15px">Condiciones de follaje</h4>
+                                        <div class="text-center" *ngFor="let item of individuo.c_follaje">
+                                            {{item.descripcion}}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            
+                            <div class="col-md-6">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <i class="fa fa-shield"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4 style="margin-left: 15px">Daños físicos</h4>
+                                        <div class="text-center" *ngFor="let item of individuo.danos_fisicos">
+                                            {{item.descripcion}}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <i class="fa fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4 style="margin-left: 15px">Otros</h4>
+                                        <div class="text-center" *ngFor="let item of individuo.otros">
+                                            {{item.descripcion}}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            
+                            <div class="col-md-6 col-md-offset-3">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <i class="fa fa-puzzle-piece"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4 style="margin-left: 15px">Atributos particulares</h4>
+                                        <div class="text-center">
+                                            {{individuo.atributos_part}}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            
+                            <div class="col-md-6 col-md-offset-3">
+                                <div class="media">
+                                    <div class="media-left">
+                                        <div class="icon">
+                                            <i class="fa fa-pencil-square-o"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-body">
+                                        <h4 style="margin-left: 15px">Observaciones</h4>
+                                        <div class="text-center">
+                                            {{individuo.observaciones}}
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                </div>
+                
+                <div *ngIf="rol && rol != 6" class="row">
+                    <div class="col-md-8 col-md-offset-2">
+                        <div class="card card-plain">
+                            <div class="footer text-center">
+                                <button type="button" class="btn btn-primary" (click)="sugerirTratmiento()" style="width: 80%;">
+                                    <span class="btn-label">
+                                        <i class="fa fa-stethoscope"></i>
+                                    </span>
+                                    Sugerir Tratamiento
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="rol && rol != 6" class="row">
+                    <div class="col-md-8 col-md-offset-2">
+                        <div class="card card-plain">
+                            <div class="footer text-center">
+                                <button type="button" class="btn btn-info" (click)="reportarDanio()" style="width: 80%;">
+                                    <span class="btn-label">
+                                        <i class="fa fa-ambulance"></i>
+                                    </span>
+                                    Reportar Daño
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8 col-md-offset-2">
+                        <div class="card card-plain">
+                            <div class="footer text-center">
+                                <button type="button" class="btn btn-danger" (click)="generarPdf()" style="width: 80%;">
+                                    <span class="btn-label">
+                                        <i class="fa fa-file-pdf-o"></i>
+                                    </span>
+                                    Descargar Historial
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div *ngIf="rol && rol != 6" class="row">
+                    <div class="col-md-8 col-md-offset-2">
+                        <div class="card card-plain">
+                            <div class="footer text-center">
+                                <button type="button" class="btn btn-danger" (click)="openModalPdf()" style="width: 80%;">
+                                    <span class="btn-label">
+                                        <i class="fa fa-file-pdf-o"></i>
+                                    </span>
+                                    PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                <!-- <div *ngIf="rol && rol != 6" class="row">
+                    <div class="col-md-8 col-md-offset-2">
+                        <div class="card card-plain">
+                            <div class="footer text-center">
+                                <button type="button" class="btn btn-danger" (click)="descargarPdf1()" style="width: 80%;">
+                                    <span class="btn-label">
+                                        <i class="fa fa-file-pdf-o"></i>
+                                    </span>
+                                    PDF1
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="rol && rol != 6" class="row">
+                    <div class="col-md-8 col-md-offset-2">
+                        <div class="card card-plain">
+                            <div class="footer text-center">
+                                <button type="button" class="btn btn-danger" (click)="descargarPdf2()" style="width: 80%;">
+                                    <span class="btn-label">
+                                        <i class="fa fa-file-pdf-o"></i>
+                                    </span>
+                                    PDF2
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="rol && rol != 6" class="row">
+                    <div class="col-md-8 col-md-offset-2">
+                        <div class="card card-plain">
+                            <div class="footer text-center">
+                                <button type="button" class="btn btn-danger" (click)="descargarPdf3()" style="width: 80%;">
+                                    <span class="btn-label">
+                                        <i class="fa fa-file-pdf-o"></i>
+                                    </span>
+                                    PDF3
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="row">
+                    <div class="col-md-8 col-md-offset-2">
+                        <div class="card card-plain">
+                            <!-- <div class="content">
+                                
+                            </div> -->
+                            <div class="footer text-right">
+                                <button type="button" class="btn btn-fill btn-neutral btn-wd" (click)="goBack()">Atrás</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- <footer class="footer footer-transparent">
+            <div class="container">
+                <p class="copyright text-center">
+                    &copy; {{test | date: 'yyyy'}} <a href="https://www.creative-tim.com">Creative Tim</a>, made with love for a better web
+                </p>
+            </div>
+        </footer> -->
+
+    </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="myModalPdf" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+<div class="modal-dialog modal-lg" role="document">
+  <div class="modal-content">
+    <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      <h4 class="modal-title" id="myModalLabel">PDF</h4>
+    </div>
+    <div class="modal-body">
+
+<div id="contentToConvert" >
+
+    <!-- <div class="row" style="margin-top: 15px;">
+        <div class="col-md-12 text-left">
+            <img style="width: 60px; border-radius: 8px;" src="../assets/img/vector-logo-cimmytree.svg"/>
+        </div>
+    </div> -->
+
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="header-text">
+                <h2>Individuo {{individuo.id}}</h2>
+                <h4>Evaluación fitosanitaria</h4>
+                <hr />
+            </div>
+        </div>
+    </div>
+
+    <!-- <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+          <div class="row">
+              <div class="col-md-12 responsive-img">
+                  <img src="https://apitree.internow.com.mx/images/trees/tree1.gif" alt="" style="width: auto; max-height: 400px; object-fit: cover; border-radius: 10px;">
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <br>
+
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-tree"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Especie</h4>
+                            <div class="text-center">
+                                {{individuo.especie.nombre_cientifico}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-globe"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Tipo de área verde</h4>
+                            <div class="text-center">
+                                {{individuo.tipo_area_verde.descripcion}}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-map-o"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Forma del sitio</h4>
+                            <div class="text-center">
+                                {{individuo.forma_sitio.descripcion}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-paper-plane"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Condición del sitio</h4>
+                            <div class="text-center">
+                                {{individuo.condicion_sitio.descripcion}}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-repeat"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Diámetro normal (cm)</h4>
+                            <div class="text-center">
+                                {{individuo.diametro_normal}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-arrows-v"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Altura total (m)</h4>
+                            <div class="text-center">
+                                {{individuo.altura_total}}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-heartbeat"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Nivel de afectación</h4>
+                            <div class="text-center">
+                                {{individuo.nivel_afectacion.porcentaje}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-fire"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Dominacia</h4>
+                            <div class="text-center">
+                                {{individuo.dominancia.descripcion}}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                
+                <div class="col-md-6 col-md-offset-3">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-tachometer"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Edad</h4>
+                            <div class="text-center">
+                                {{individuo.edad.descripcion}}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                
+                <div class="col-md-6">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-leaf"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Condiciones fitosanitarias</h4>
+                            <div class="text-center" *ngFor="let item of individuo.c_fitosanitarias">
+                                {{item.descripcion}}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-pagelines"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Condiciones de follaje</h4>
+                            <div class="text-center" *ngFor="let item of individuo.c_follaje">
+                                {{item.descripcion}}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                
+                <div class="col-md-6">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-shield"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Daños físicos</h4>
+                            <div class="text-center" *ngFor="let item of individuo.danos_fisicos">
+                                {{item.descripcion}}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Otros</h4>
+                            <div class="text-center" *ngFor="let item of individuo.otros">
+                                {{item.descripcion}}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                
+                <div class="col-md-6 col-md-offset-3">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-puzzle-piece"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Atributos particulares</h4>
+                            <div class="text-center">
+                                {{individuo.atributos_part}}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                
+                <div class="col-md-6 col-md-offset-3">
+                    <div class="media">
+                        <div class="media-left">
+                            <div class="icon">
+                                <i class="fa fa-pencil-square-o"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <h4 style="margin-left: 15px">Observaciones</h4>
+                            <div class="text-center">
+                                {{individuo.observaciones}}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+    </div>
+    
+</div>
+
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-default btn-simple" data-dismiss="modal">Atrás</button>
+      <button type="button" class="btn btn-success btn-fill" (click)="convetToPDF()">Descargar</button>
+    </div>
+  </div>
+</div>
+</div>
+

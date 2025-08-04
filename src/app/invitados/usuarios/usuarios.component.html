@@ -1,0 +1,217 @@
+<div class="main-content" id="id_scroll">
+<div class="container-fluid">
+
+    <div [hidden]="flag_vista != 1" class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="content">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="goBack()" style="display: inline-block;">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            <h4 class="title" style="display: inline-block; margin-left: 5px;">Lista de Usuarios</h4>
+                        </div>
+                        <!-- <div class="col-md-6 text-right">
+                            <a class="btn btn-simple btn-info btn-icon" (click)="aCrear()"><i class="pe-7s-add-user"></i>&nbsp;Crear</a>
+                            
+                        </div> -->
+                    </div>
+                    <br>
+                    
+                    <div *ngIf="flag_table" class="content table-full-width fresh-datatables mi-tabla-movil">
+                        <table id="datatable-invitados" class="table" cellspacing="0" width="100%" style="width:100%">
+                            <thead>
+                                <tr>
+                                  <th>{{ dataTable.headerRow[0] }}</th>
+                                  <th>{{ dataTable.headerRow[1] }}</th>
+                                  <!-- <th>{{ dataTable.headerRow[2] }}</th> -->
+                                  <th>{{ dataTable.headerRow[3] }}</th>
+                                  <th>{{ dataTable.headerRow[4] }}</th>
+                                  <th class="disabled-sorting text-right">{{ dataTable.headerRow[4] }}</th>
+                                </tr>
+                            </thead>
+                            <!-- <tfoot>
+                                <tr>
+                                  <th>{{ dataTable.footerRow[0] }}</th>
+                                  <th>{{ dataTable.footerRow[1] }}</th>
+                                  <th>{{ dataTable.footerRow[2] }}</th>
+                                  <th class="text-right">{{ dataTable.footerRow[3] }}</th>
+                                </tr>
+                            </tfoot> -->
+                            <tbody>
+                                <tr *ngFor="let row of dataTable.dataRows; let i = index">
+                                    <td data-titulo="Fecha">{{row.created_at | date:'dd/MM/yyyy'}}</td>
+                                    <td data-titulo="Nom." style="white-space: normal; word-break: break-word;">{{row.nombre}}</td>
+                                    <!-- <td data-titulo="Telf.">{{row.telefono}}</td> -->
+                                    <td data-titulo="Email" style="white-space: normal; word-break: break-word;">{{row.email}}</td>
+                                    <td data-titulo="Aprob.">
+                                        <bSwitch
+                                            [switch-on-color]="'primary'"
+                                            [switch-off-text]="'NO'"
+                                            [switch-on-text]="'SI'"
+                                            [(ngModel)]="row.status"
+                                            (changeState)="onSwitchChange($event,i)">
+                                        </bSwitch>
+                                    </td>
+                                    <td class="text-right">
+                                        <!-- <a class="btn btn-simple btn-info btn-icon like"><i class="fa fa-heart"></i></a> -->
+                                        <!-- <a rel="tooltip" title="Editar" class="btn btn-simple btn-warning btn-icon edit"><i class="fa fa-edit" (click)="aEditar(row, i)"></i></a>
+                                        <a rel="tooltip" title="Eliminar" class="btn btn-simple btn-danger btn-icon remove" (click)="aEliminar(row, i)"><i class="fa fa-times"></i></a> -->
+
+                                        <div style="display: flex; flex-direction: column; align-items: flex-end;">
+
+                                            <button type="button" class="btn btn-success btn-sm btn-fill btn-wd" (click)="aEditar(row, i)" style="margin-bottom: 5px;">
+                                                <span class="btn-label">
+                                                    <i class="fa fa-edit"></i>
+                                                </span>
+                                                Editar
+                                            </button>
+
+                                            <button type="button" class="btn btn-danger btn-sm btn-fill btn-wd" (click)="aEliminar(row, i)" style="margin-bottom: 5px;">
+                                                <span class="btn-label">
+                                                    <i class="fa fa-times"></i>
+                                                </span>
+                                                Eliminar
+                                            </button>
+
+                                        </div>
+                                        
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- end content-->
+            </div>
+            <!--  end card  -->
+        </div>
+        <!-- end col-md-12 -->
+    </div>
+    <!-- end row -->
+
+    <div [hidden]="flag_vista != 2" class="row">
+        <div class="col-md-6 col-md-offset-3">
+
+            <div class="card">
+                <div class="header">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="atras()" style="display: inline-block;">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                            <h4 class="title" style="display: inline-block; margin-left: 5px;">Usuario</h4>
+                        </div>
+                        <!-- <div class="col-md-6 text-right">
+
+                            <button type="button" class="btn btn-round btn-sm btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div> -->
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm">
+                        <div class="form-group">
+                            <label  for="" class="control-label">Nombre
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Nombre" class="form-control" formControlName="nombre" [class.error]="nombreNoValido">
+                            <small *ngIf="nombreNoValido" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <!-- <div class="form-group">
+                            <label  for="" class="control-label">Edad
+                                <span class="star">*</span>
+                            </label>
+                            <input type="number" placeholder="Edad" class="form-control" min="1" formControlName="edad" [class.error]="edadNoValido">
+                            <small *ngIf="edadNoValido" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Teléfono
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Teléfono" class="form-control" formControlName="telefono" [class.error]="telefonoNoValido">
+                            <small *ngIf="telefonoNoValido" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Nivel de estudios
+                                <span class="star">*</span>
+                            </label>
+                            <select class="form-control" 
+                                    name="_nivel"
+                                    formControlName="nivel_estudios">
+                                <option selected="" disabled="">- Nivel de estudios -</option>
+                                <option *ngFor="let item of niveles_estudio" [value]="item.nivel">{{item.nivel}}</option>
+                            </select>
+                            <small *ngIf="nivel_estudiosNoValido" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Institución de procedencia
+                                <span class="star">*</span>
+                            </label>
+                            <input type="text" placeholder="Institución de procedencia" class="form-control" formControlName="institucion" [class.error]="institucionNoValido">
+                            <small *ngIf="institucionNoValido" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div> -->
+                        <div class="form-group">
+                            <label  for="" class="control-label">Email
+                                <span class="star">*</span>
+                            </label>
+                            <input type="email" placeholder="Email" class="form-control" formControlName="email" [class.error]="emailNoValido" (keyup)="emailKeyup()">
+                            <small *ngIf="emailNoValido" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Password
+                                <span class="star">*</span>
+                            </label>
+                            <input type="password" placeholder="Password" class="form-control" formControlName="password" [class.error]="passwordNoValido">
+                            <small *ngIf="passwordNoValido" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label  for="" class="control-label">Repetir Password
+                                <span class="star">*</span>
+                            </label>
+                            <input type="password" placeholder="Repetir Password" class="form-control" formControlName="password2" [class.error]="password2NoValido">
+                            <small *ngIf="password2NoValido" class="text-danger">
+                              Campo requerido
+                            </small>
+                        </div>
+                        <div class="category"><span class="star">*</span> Campos requeridos</div>
+                        <br>
+
+                        <button type="button" class="btn btn-fill btn-info" (click)="guardar()">Aceptar</button>
+                    </form>
+                </div>
+            </div> <!-- end card -->
+
+        </div> <!--  end col-md-6  -->
+    </div> <!-- end row -->
+
+</div>
+</div>

@@ -1,0 +1,50 @@
+<div class="wrapper wrapper-full-page">
+    <div class="full-page register-page" data-color="green" data-image="../../../assets/img/full-screen-image-2.jpg">
+
+        <style>
+
+            
+            #map { 
+              height: 600px;
+            }
+            
+
+        </style>    
+
+    <!--   you can change the color of the filter page using: data-color="blue | azure | green | orange | red | purple" -->
+        <div class="content">
+            <div class="container">
+
+                <!-- <div class="row" style="margin-top: 15px; margin-bottom: 10px;">
+                    <div class="col-md-12 text-left">
+                        <img style="width: 80px; border-radius: 8px;" src="../assets/img/vector-logo-cimmytree.svg"/>
+                    </div>
+                </div> -->
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <lib-ngx-image-zoom
+                            [thumbImage]=myThumbnail
+                            [fullImage]=myFullresImage
+                            [magnification]=2
+                            [enableScrollZoom]=true
+                            [enableLens]=true
+                            [lensWidth]=200
+                            [lensHeight]=200
+                            [circularLens]=false
+                        ></lib-ngx-image-zoom>
+                    </div>
+                </div>
+
+                <!-- <div class="row">
+                    <div class="col-12">
+                        <div id="map"></div>
+                    </div>
+                </div> -->
+
+            </div>
+        </div>
+
+    </div>
+
+</div>

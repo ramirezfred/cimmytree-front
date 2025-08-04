@@ -1,0 +1,163 @@
+<div class="main-content" id="id_scroll">
+<div class="container-fluid">
+
+    <div class="row" >
+        <div class="col-md-8 col-md-offset-2">
+
+            <div class="card">
+                <div class="header">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="goBack()" style="display: inline-block;">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                            <h4 class="title" style="display: inline-block; margin-left: 5px;">Enviar mensaje</h4>
+                        </div>
+                        <!-- <div class="col-md-6 text-right">
+
+                            <button type="button" class="btn btn-round btn-sm btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div> -->
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm" id="contentToConvert">
+
+                        <div class="row">
+
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Nombre
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="text" placeholder="Nombre" class="form-control" formControlName="nombre" [class.error]="nombreNoValido">
+                                    <small *ngIf="nombreNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Email
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="email" placeholder="Email" class="form-control" formControlName="email" [class.error]="emailNoValido" (keyup)="emailKeyup()">
+                                    <small *ngIf="emailNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Asunto
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="text" placeholder="Asunto" class="form-control" formControlName="asunto" [class.error]="asuntoNoValido">
+                                    <small *ngIf="asuntoNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Mensaje
+                                        <span class="star">*</span>
+                                    </label>
+                                    <!-- <input type="asunto" placeholder="Mensaje" class="form-control" formControlName="mensaje" [class.error]="mensajeNoValido"> -->
+                                    <textarea rows="5" class="form-control" placeholder="Mensaje" formControlName="mensaje" [class.error]="mensajeNoValido" style="height: 8rem !important;"></textarea>
+                                    <small *ngIf="mensajeNoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="category"><span class="star">*</span> Campos requeridos</div>
+                        <br>
+
+                        <button type="button" class="btn btn-fill btn-info" (click)="guardar()">Enviar</button>
+
+                        <!-- <button type="button" class="btn btn-fill btn-info" (click)="convetToPDF()">PDF</button> -->
+                    </form>
+                </div>
+            </div> <!-- end card -->
+
+        </div> <!--  end col-md-6  -->
+    </div> <!-- end row -->
+
+    <!-- <a style="
+      color:#25D366;
+      font-size:70px;
+      cursor: pointer;
+      position: fixed;
+      bottom: 30px;
+      right: 50px;
+      transition: all 300ms ease 0ms;
+      /*box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);*/
+      z-index: 99;
+    "
+    class="enlace"
+     href="https://wa.me/5215564828212"  target="_blank">
+     <i class="fa fa-whatsapp"></i>
+    </a>
+
+    <style>
+      .enlace:hover {
+        /* Estilos para el efecto hover */
+        transform: translateY(-7px);
+      }
+    </style> -->
+
+
+    <!-- template del componente -->
+    <!-- <div class="floating_menu" [class.active]="isActive" (click)="toggleMenu()">
+        <div class="menu">
+            <i class="icon ion-md-add"></i>
+        </div>
+
+        <div class="sub_menu">
+            <i style="--i:1;" class="icon ion-md-build"></i>
+            <i style="--i:2;" class="icon ion-md-color-palette"></i>
+            <i style="--i:3;" class="icon ion-md-copy"></i>
+        </div>
+    </div> -->
+
+    <menu [class.open]="isActive" (click)="toggleMenu()">
+      <a href="javascript:void(0)"  (click)="openInExternalBrowser2()" class="action" style="color: #25D366 !important;"><i class="fa fa-whatsapp"></i></a>
+      <!-- <a href="https://internow.com.mx/"  target="_blank" class="action" style="color: #E34133 !important;"><i class="fa fa-google"></i></a> -->
+
+      <a href="javascript:void(0)" (click)="openInExternalBrowser()" class="action" style="color: #E34133 !important;">
+        <i class="fa fa-globe"></i>
+      </a>
+
+      <!-- <a href="javascript:void(0)" class="action"><i class="fa fa-twitter"></i></a>
+      <a href="javascript:void(0)" class="action"><i class="fa fa-facebook-f"></i></a> -->
+      <a href="javascript:void(0)" class="trigger" style="color: #3D992E !important;"><i class="fa fa-plus"></i></a>
+    </menu>
+
+    <!-- <script type="text/javascript">
+        const trigger = document.querySelector("menu > .trigger");
+        trigger.addEventListener('click', (e) => {
+          e.currentTarget.parentElement.classList.toggle("open");
+        });
+    </script> -->
+
+
+</div>
+</div>

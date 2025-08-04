@@ -1,0 +1,93 @@
+<div class="main-content" id="id_scroll">
+<div class="container-fluid">
+
+    <div class="row" >
+        <div class="col-md-8 col-md-offset-2">
+
+            <div class="card">
+                <div class="header">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <button type="button" class="btn btn-tn btn-round btn-fill" (click)="goBack()" style="display: inline-block;">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                            <h4 class="title" style="display: inline-block; margin-left: 5px;">Actualizar password</h4>
+                        </div>
+                        <!-- <div class="col-md-6 text-right">
+
+                            <button type="button" class="btn btn-round btn-sm btn-fill" (click)="atras()">
+                                <span class="btn-label">
+                                    <i class="fa fa-arrow-left"></i>
+                                </span>
+                                Atrás
+                            </button>
+                            
+                        </div> -->
+                    </div>
+                </div>
+                <div class="content">
+                    
+                    <form autocomplete="off" [formGroup]="myForm" >
+
+                        <div class="row">
+                            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Password actual
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="password" placeholder="Password actual" class="form-control" formControlName="password1" [class.error]="password1NoValido">
+                                    <small *ngIf="password1NoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Nuevo password
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="password" placeholder="Nuevo password" class="form-control" formControlName="password2" [class.error]="password2NoValido">
+                                    <small *ngIf="password2NoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label  for="" class="control-label">Repetir password
+                                        <span class="star">*</span>
+                                    </label>
+                                    <input type="password" placeholder="Repetir password" class="form-control" formControlName="password3" [class.error]="password3NoValido">
+                                    <small *ngIf="password3NoValido" class="text-danger">
+                                      Campo requerido
+                                    </small>
+                                </div>
+                            </div>
+
+                        </div>
+                        
+
+
+                        <div class="category"><span class="star">*</span> Campos requeridos</div>
+                        <br>
+
+                        <button type="button" class="btn btn-fill btn-info" (click)="guardar()">Aceptar</button>
+
+                    </form>
+                </div>
+            </div> <!-- end card -->
+
+        </div> <!--  end col-md-6  -->
+    </div> <!-- end row -->
+
+
+</div>
+</div>
